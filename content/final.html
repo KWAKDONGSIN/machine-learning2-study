@@ -375,17 +375,18 @@ model.fit(..., callbacks=[early_stop])</pre>
 <div class="kw">
 <h3>MLP·CNN·RNN·Transformer 비교</h3>
 <p class="one"><b>한 줄로</b> 데이터에 어떤 <b>구조</b>가 있느냐로 고른다. MLP는 구조 없음, <b>CNN은 가까운 것끼리</b>, RNN은 앞에서 뒤로, Transformer는 모두와 모두.</p>
-<ul><li><b>왜</b> 데이터 모양에 맞는 층이어야 적은 파라미터로 잘 배운다. 이미지는 공간, 문장은 순서가 구조다.</li>
+<ul><li><b>왜</b> 데이터 모양에 맞는 층이어야 적은 파라미터로 잘 배운다.</li>
 <li><b>언제·어떻게</b> MLP는 표 데이터, CNN은 이미지, RNN은 텍스트·음성, Transformer는 번역·대형 언어모델.</li>
 </ul>
 <p class="exam"><b>시험</b> 교수는 CNN의 핵심을 <b>지역적 패턴 학습</b>이라 했고, 지역 패턴은 공간뿐 아니라 시간에도 있다(머신러닝10 05:51).</p>
+<details><summary>이미지에 맞는 구조와 그 이유는?</summary><div>CNN. 가까운 픽셀끼리의 지역 패턴을 커널로 학습한다.</div></details>
 </div>
 
 <div class="kw">
 <h3>MLP의 한계, Flatten과 공간 구조(Spatial structure)</h3>
 <p class="one"><b>한 줄로</b> Flatten이 28×28을 784칸 한 줄로 펴는 순간 "어느 픽셀이 어느 픽셀 옆인가"라는 <b>공간 구조가 사라진다</b>.</p>
 <ul><li><b>왜</b> Dense에게 픽셀 (3,4)와 (3,5)는 이웃이 아니라 그냥 입력 4번, 5번이다. 같은 획이 옆으로 가면 다른 입력이 된다.</li></ul>
-<p class="exam"><b>시험</b> "요 말이 되게 중요해요. 공간적인 구조가 당연히 유실됩니다"(머신러닝10 11:52). 공간 구조가 중요하다는 말은 가까운 픽셀끼리의 연관이 중요하다는 뜻.</p>
+<p class="exam"><b>시험</b> "요 말이 되게 중요해요. 공간적인 구조가 당연히 유실됩니다"(머신러닝10 11:52).</p>
 <details><summary>Flatten 때문에 MLP가 잃는 것 두 가지는?</summary><div>공간 구조(이웃 관계). 그리고 입력이 커지면 파라미터가 폭발한다.</div></details>
 </div>
 
@@ -401,10 +402,10 @@ model.fit(..., callbacks=[early_stop])</pre>
 <div class="kw">
 <h3>지역성·가중치 공유·계층적 표현 (Locality, Weight sharing, Hierarchical representation)</h3>
 <p class="one"><b>한 줄로</b> CNN의 세 아이디어. 커널은 <b>이웃만 보고</b>, <b>같은 커널로 전체를 훑고</b>, 층을 쌓아 <b>선→부분→전체</b>로 조합한다.</p>
-<ul><li><b>지역성</b> 출력 한 칸은 커널과 겹친 몇 칸에만 연결된다. 모서리·질감은 이웃 픽셀이 만든다.</li>
+<ul><li><b>지역성</b> 출력 한 칸은 커널과 겹친 몇 칸에만 연결된다.</li>
 <li><b>가중치 공유</b> 커널은 움직여도 값이 안 바뀐다. 그래서 이동에 강하고, 파라미터가 입력 크기와 무관하다.</li>
-<li><b>계층적 표현</b> Conv→ReLU→Pool 묶음을 쌓는다. 1층 커널은 엣지 탐지기, 깊을수록 맵은 작아지고(28→14) 채널은 는다(32→64).</li></ul>
-<p class="exam"><b>시험</b> "너무 너무 너무 너무 중요합니다"(16:52). 세 성질을 <b>부품(커널·슬라이딩·풀링)으로 설명</b>하길 원했다(52:13). 제일 강력한 건 지역성(54:36). 주관식 1순위.</p>
+<li><b>계층적 표현</b> Conv→ReLU→Pool 묶음을 쌓는다.</li></ul>
+<p class="exam"><b>시험</b> "너무 너무 너무 너무 중요합니다"(16:52). 세 성질을 <b>부품(커널·슬라이딩·풀링)으로 설명</b>하길 원했다(52:13). 제일 강력한 건 지역성(54:36).</p>
 <details><summary>세 아이디어와 각각을 만드는 부품은?</summary><div>지역성=작은 커널, 가중치 공유=같은 커널 슬라이딩, 계층적 표현=Conv·ReLU·Pool 반복 쌓기.</div></details>
 </div>
 
@@ -423,7 +424,7 @@ model.fit(..., callbacks=[early_stop])</pre>
 <ul><li><b>스트라이드</b> 키우면 맵이 빨리 작아져 연산은 줄지만 세밀한 위치 정보를 잃는다.</li>
 <li><b>패딩</b> 5×5에 1폭 제로 패딩 → <b>7×7</b>, 여기에 3×3·S1 → 5×5(보존). 보존 폭 P = (K−1)/2.</li>
 <li><b>Keras</b> <code>valid</code>(기본)=패딩 없음, 줄어듦. <code>same</code>=출력 ceil(I/S), S1이면 입력과 같다.</li></ul>
-<p class="exam"><b>시험</b> 패딩 퀴즈 "5×5에 패딩 1이면 7×7" 가능(32:56). 함정 둘. same이어도 S2면 반쯤 줄어든다. 패딩은 크기 <b>유지</b>, 풀링은 <b>축소</b>.</p>
+<p class="exam"><b>시험</b> 패딩 퀴즈 "5×5에 패딩 1이면 7×7" 가능(32:56). same이어도 S2면 반쯤 줄어든다. 패딩은 크기 <b>유지</b>, 풀링은 <b>축소</b>.</p>
 <details><summary>28×28, 3×3, S1에서 valid와 same 출력은?</summary><div>valid 26×26, same 28×28.</div></details>
 </div>
 
@@ -436,7 +437,7 @@ model.fit(..., callbacks=[early_stop])</pre>
 <li>예3. 7, K3, S2, same → ceil(3.5) = <b>4</b>.</li>
 <li>예4. 10, K3, S2, P1 → floor(9/2)+1 = <b>5</b>.</li>
 <li>실습 모델(same) 28→28→풀 14→14→풀 7. Flatten 7·7·64 = <b>3,136</b>.</li></ul>
-<p class="exam"><b>시험</b> "입력 몇 개고 커널은 어떻고 스트라이드가 어땠을 때 특성 맵 크기는?" 출제 예고(31:51). "너무 복잡하게는 안 됩니다".</p>
+<p class="exam"><b>시험</b> "입력 몇 개고 커널은 어떻고 스트라이드가 어땠을 때 특성 맵 크기는?" 출제 예고(31:51).</p>
 <details><summary>9×9, 3×3, S2, P0 출력은?</summary><div>floor(6/2)+1 = 4 → 4×4.</div></details>
 </div>
 
@@ -454,9 +455,9 @@ model.fit(..., callbacks=[early_stop])</pre>
 <div class="kw">
 <h3>풀링 (Max / Average pooling)</h3>
 <p class="one"><b>한 줄로</b> 특성 맵을 줄이는 다운샘플링. 2×2 창에서 <b>최댓값</b>(Max) 또는 <b>평균</b>(Average).</p>
-<ul><li><b>왜</b> 계산을 줄이고 위치 민감도를 낮춰 작은 이동을 흡수한다.</li>
+<ul><li><b>왜</b> 계산을 줄이고 작은 이동을 흡수한다.</li>
 <li><b>특징</b> 학습 가중치 <b>0개</b>, 채널 수 <b>그대로</b>, 공간 크기만 절반.</li></ul>
-<p class="exam"><b>시험</b> "풀링 이게 중요합니다"(44:19). Q4 "MaxPooling2D((2,2)) 뒤 채널과 파라미터는?" → 채널 그대로, 0. "채널을 절반으로"는 틀린 보기.</p>
+<p class="exam"><b>시험</b> "풀링 이게 중요합니다"(44:19). Q4 "MaxPooling2D((2,2)) 뒤 채널과 파라미터는?" → 채널 그대로, 0.</p>
 <details><summary>(14,14,64)에 MaxPooling2D((2,2))를 지나면?</summary><div>(7,7,64), 파라미터 0.</div></details>
 </div>
 
@@ -466,17 +467,17 @@ model.fit(..., callbacks=[early_stop])</pre>
 <pre>x_trn_cnn = x_trn[..., np.newaxis]   # (N,28,28,1)
 layers.Input(shape=(28, 28, 1)),
 layers.Conv2D(32, (3,3), activation='relu', padding='same'),
-layers.MaxPooling2D((2,2)),          # 28 -> 14
+layers.MaxPooling2D((2,2)),
 layers.Conv2D(64, (3,3), activation='relu', padding='same'),
-layers.MaxPooling2D((2,2)),          # 14 -> 7
-layers.Flatten(),                    # 3136
+layers.MaxPooling2D((2,2)),
+layers.Flatten(),
 layers.Dense(128, activation='relu'),
 layers.Dropout(0.5),
 layers.Dense(10, activation='softmax')
 compile(Adam(1e-3), loss='sparse_categorical_crossentropy')</pre>
-<ul><li><b>왜 same</b> 합성곱 뒤에도 크기를 유지해 가장자리를 잃지 않고, 줄이는 일은 풀링에만 맡긴다.</li>
+<ul><li><b>왜 same</b> 크기 유지는 Conv, 줄이기는 풀링에만 맡긴다.</li>
 <li><b>Dropout(0.5)</b> 학습 때만 뉴런 50%를 끈다. 과적합 방지, 파라미터 0.</li></ul>
-<p class="exam"><b>시험</b> 중간 단답형이 코드 빈칸이었다. 빈칸 후보는 <code>np.newaxis</code>, <code>padding='same'</code>, <code>MaxPooling2D((2,2))</code>, <code>Flatten()</code>, <code>'softmax'</code>, <code>'sparse_categorical_crossentropy'</code>(추정).</p>
+<p class="exam"><b>시험</b> 중간 단답형이 코드 빈칸. 빈칸 후보는 <code>np.newaxis</code>, <code>Flatten()</code>, <code>'sparse_categorical_crossentropy'</code>(추정).</p>
 <details><summary>MNIST (N,28,28)을 Conv2D에 넣으려면?</summary><div><code>x[..., np.newaxis]</code> 또는 <code>reshape(-1,28,28,1)</code>로 채널 축 추가.</div></details>
 </div>
 
@@ -493,15 +494,16 @@ compile(Adam(1e-3), loss='sparse_categorical_crossentropy')</pre>
 <tr><td>Dropout</td><td>(128,)</td><td>0</td></tr>
 <tr><td>Dense(10)</td><td>(10,)</td><td>128·10+10 = 1,290</td></tr></table>
 <p class="exam"><b>시험</b> summary 출력 모양 맨 앞 <code>None</code>은 배치 크기 자리. 풀링·Flatten·Dropout은 모두 0.</p>
+<details><summary>Dense(128) 파라미터는?</summary><div>3136·128+128 = 401,536.</div></details>
 </div>
 
 <div class="kw">
 <h3>학습·평가 결과와 MLP 비교</h3>
 <p class="one"><b>한 줄로</b> 테스트 정확도 <b>MLP 0.9811 → CNN 0.9927</b>, 오류 <b>189 → 73</b>(61% 감소).</p>
-<ul><li><b>설정</b> EarlyStopping(val_accuracy, patience=3, restore_best_weights), batch 128 → epoch당 ceil(55,000/128) = <b>430</b> step.</li>
-<li><b>왜 CNN이 좋나</b> 지역 수용영역, 가중치 공유, 이미지에 맞는 구조적 편향. MLP에서 약했던 8·7·5가 가장 크게 올랐다.</li>
-<li><b>대가</b> 파라미터 203,530 → 421,642(2배), epoch당 0.6초 → 4.4초(7배). 연산량 때문이다.</li></ul>
-<p class="exam"><b>시험</b> CNN이 남긴 오류는 사람도 헷갈리는 글씨, "모델의 실수 → 데이터의 애매함".</p>
+<ul><li><b>설정</b> EarlyStopping(patience=3), batch 128 → epoch당 ceil(55,000/128) = <b>430</b> step.</li>
+<li><b>왜 CNN이 좋나</b> 지역 수용영역, 가중치 공유, 이미지에 맞는 구조적 편향.</li>
+<li><b>대가</b> 파라미터 203,530 → 421,642(2배), epoch당 0.6초 → 4.4초(7배).</li></ul>
+<p class="exam"><b>시험</b> CNN이 남긴 오류는 사람도 헷갈리는 글씨다.</p>
 <details><summary>MLP 203,530은 어떻게 나오나?</summary><div>784·256+256 = 200,960, 256·10+10 = 2,570, 합 203,530.</div></details>
 </div>
 
@@ -510,14 +512,14 @@ compile(Adam(1e-3), loss='sparse_categorical_crossentropy')</pre>
 <p class="one"><b>한 줄로</b> Flatten 직후 <b>Dense(128)이 전체의 95%</b>. <b>GAP</b>로 바꾸면 23,626개(약 1/18).</p>
 <ul><li><b>왜 몰리나</b> Dense는 3,136칸 전부를 128개와 연결한다.</li>
 <li><b>GAP</b> (7,7,64)를 채널마다 평균해 64개로. 파라미터 0. 뒤에 Dense(64) 4,160 + Dense(10) 650.</li></ul>
-<p class="exam"><b>시험</b> GAP는 Dense 쪽만 줄인다. Conv 층 파라미터는 그대로다(Q5 함정).</p>
+<p class="exam"><b>시험</b> GAP는 Dense 쪽만 줄인다. Conv 층 파라미터는 그대로다(Q5).</p>
 <details><summary>GAP 모델 합계 23,626의 구성은?</summary><div>320 + 18,496 + 0 + 4,160 + 650.</div></details>
 </div>
 
 <div class="kw">
 <h3>전이학습·데이터 증강 (Transfer learning, Data augmentation)</h3>
 <p class="one"><b>한 줄로</b> 전이학습은 <b>큰 데이터로 학습된 백본의 가중치를 빌려 오기</b>, 증강은 <b>이미지를 변형해 보여 주며 불변성 가르치기</b>.</p>
-<ul><li><b>전이학습</b> MobileNetV2(<code>include_top=False</code>, <code>weights='imagenet'</code>) 고정 + GAP + Dense. 2단계는 풀고 1e-5로 미세조정.</li>
+<ul><li><b>전이학습</b> MobileNetV2(<code>include_top=False</code>, <code>weights='imagenet'</code>) 고정 + GAP + Dense. 이후 작은 학습률로 미세조정.</li>
 <li><b>증강</b> RandomFlip·Rotation·Translation·Zoom·Contrast. <b>학습 때만</b> 동작한다.</li>
 <li><b>함정</b> 숫자·글자 좌우 반전 금지(6↔9). 테스트에 증강 금지.</li></ul>
 <p class="exam"><b>시험</b> Q6 "500장 불량 분류기" → 사전학습 백본 고정 + GAP + Dense, 증강, recall 기준.</p>
@@ -528,7 +530,6 @@ compile(Adam(1e-3), loss='sparse_categorical_crossentropy')</pre>
 <h3>파라미터 수와 연산량의 차이 (Parameters vs MAC)</h3>
 <p class="one"><b>한 줄로</b> <b>파라미터</b>는 저장할 가중치 개수(파일 크기), <b>연산량(MAC)</b>은 한 장 처리할 때 곱셈-덧셈 횟수(속도).</p>
 <ul><li><b>왜 다르나</b> 합성곱은 같은 커널을 모든 출력 위치에서 반복하므로 파라미터는 적어도 MAC이 크다.</li>
-
 <li>Conv2 MAC = 14·14 × 3·3·32·64 = <b>3,612,672</b>(전체 4.24M의 85%). 파라미터 95%는 Dense128이라 정반대다.</li></ul>
 <p class="exam"><b>시험</b> 파라미터가 적다고 빠른 게 아니다. GAP로 파라미터를 1/18로 줄여도 Conv2 MAC은 그대로라 속도는 거의 같다.</p>
 <details><summary>파라미터 최대 층과 MAC 최대 층은?</summary><div>파라미터는 Dense(128), MAC은 Conv2D(64).</div></details>
