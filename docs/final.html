@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="ko" data-site="0f1ac6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>기말 벼락치기 · 머신러닝2 시험공부</title>
+<meta name="description" content="머신러닝2 중간고사를 전공 처음인 사람도 이해하게 정리한 공부 사이트">
+<link rel="stylesheet" href="assets/style.css?v=9af8e7c9">
+</head>
+<body>
+<header class="top"><div class="top-in">
+<a class="brand" href="index.html"><span class="bases"><i class="a">시</i><i class="t">험</i><i class="g">공</i><i class="c">부</i></span>머신러닝2</a>
+<nav class="nav" aria-label="메뉴"><a href="final.html" class=on>기말 정리</a><a href="cram.html">새벽 암기</a><a href="plan.html">내 일정</a><a href="index.html">보드</a><a href="bplus.html">B+코스</a><a href="quiz.html">퀴즈</a><a href="essay.html">서술형</a><a href="cards.html">암기카드</a><a href="words.html">낱말사전</a><a href="cheat.html">시험 전 1장</a><a href="research.html">왜 이렇게?</a></nav>
+</div></header>
+<main>
+<style>
+.fx{--ink:#17191b;--mu:#5d625e;--line:#e4e4df;--acc:#0e7a5c;--accT:#e6f3ed;--blueT:#e8f0fc;--warnT:#fff4d6;font-size:18px;line-height:1.75}
+.fx section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px;margin:16px 0}
+.fx h2{font-size:23px;margin:0 0 4px}
+.fx h3{font-size:19px;margin:0 0 6px;color:var(--ink)}
+.fx .pts{display:inline-block;background:var(--accT);color:var(--acc);font-weight:800;font-size:14px;padding:2px 10px;border-radius:99px;margin:0 0 6px}
+.fx .kw{border-top:1px dashed var(--line);padding-top:14px;margin-top:14px}
+.fx .one{background:var(--blueT);border-radius:10px;padding:10px 12px;margin:6px 0}
+.fx .exam{background:var(--warnT);border-radius:10px;padding:10px 12px;margin:8px 0}
+.fx ul{padding-left:20px;margin:6px 0}.fx li{margin:4px 0}
+.fx table{width:100%;border-collapse:collapse;font-size:15.5px;margin:6px 0}
+.fx th,.fx td{border-bottom:1px solid var(--line);padding:6px 5px;text-align:left;vertical-align:top}
+.fx th{color:var(--mu);font-size:13px}
+.fx code{font-family:ui-monospace,Consolas,monospace;background:#eef0ec;border-radius:5px;padding:1px 5px;font-size:.92em}
+.fx pre{background:#1d2420;color:#e9f5ee;border-radius:10px;padding:10px 12px;font-size:14px;overflow-x:auto;white-space:pre}
+.fx details{border:1.5px solid var(--line);border-radius:12px;margin:8px 0;background:#fbfbf9}
+.fx summary{cursor:pointer;padding:11px 13px;font-weight:600;list-style:none;line-height:1.55}
+.fx summary::-webkit-details-marker{display:none}
+.fx summary::before{content:"Q ";color:var(--acc);font-weight:900}
+.fx details[open]{border-color:var(--acc)}
+.fx details>div{padding:0 13px 12px;color:var(--acc);font-weight:800}
+.fx details>div small{display:block;color:var(--mu);font-weight:500;font-size:15px}
+.fx .toc{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.fx .toc a{flex:none;padding:6px 11px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
+.fx .red{background:#fdecea;border-radius:12px;padding:12px 14px}
+</style>
+<div class="fx"><h1>머신러닝2 기말 3회독</h1>
+<div class="red"><b>12/14(월) 15:30 · 60분</b> · 객관식 25 · 단답 2 · 주관식 3. 중간 범위 30점 + 기말 범위 70점.<br>
+<b>객관식은 괄호 안에 번호를 꼭 쓴다</b>(안 쓰면 오답). 객관식 25개 먼저 빨리, 남은 시간에 주관식. 정의 문제에서 모르면 <b>조건이 빠짐없는 긴 보기</b>(교수님 말).</div>
+<section id="how"><h2>3회독 하는 법</h2>
+<table><tr><th>회독</th><th>시간</th><th>방법</th></tr>
+<tr><td><b>1회독</b> 이해</td><td>~14:00</td><td>위에서부터 읽고 Q를 눌러 확인. A 25분 · B 25분 · C 20분 · D 20분 · E 10분</td></tr>
+<tr><td><b>2회독</b> 인출</td><td>14:00~14:50</td><td><b>Q만 보고 먼저 답을 말한 뒤</b> 눌러 확인. 틀린 Q는 위의 파란·노란 칸만 다시</td></tr>
+<tr><td><b>3회독</b> 압축</td><td>14:50~15:15</td><td>파란 "한 줄로" + 노란 "시험" + 맨 아래 공식표만. 새로 외우지 않는다</td></tr></table></section>
+<div class="toc"><a href="#ch13">A Ch1~3</a><a href="#ch4">B Ch4</a><a href="#ch5">C CNN</a><a href="#ch6">D RNN</a><a href="#ch78">E 언어</a><a href="#formula">공식표</a></div>
+<section id="ch13"><h2>A. Ch1~3 중간 범위</h2><p class="pts">30점 · 중간에 나온 꼴이 다시 나온다</p>
+
+<div class="kw">
+<h3>뉴런(퍼셉트론)과 편향</h3>
+<p class="one"><b>한 줄로</b> 뉴런은 <b>가중합 z = w·x + b</b>를 구하고 <b>활성화 함수</b>를 통과시켜 값 하나를 내보내는 단위다.</p>
+<ul><li><b>w(가중치)</b> 입력이 얼마나 중요한지. 학습으로 찾는 <b>파라미터</b>다.</li>
+<li><b>b(편향)</b> 1차 함수의 절편. 결정 경계를 <b>평행 이동</b>시킨다. 편향이 없으면 경계가 반드시 원점을 지난다.</li></ul>
+<p class="exam"><b>시험</b> 정의 그대로 나온다. "다수의 값을 입력받아 하나의 값을 출력하는 인공신경망의 기본 단위". <b>편향은 뉴런마다 하나</b>(층 전체에 하나가 아님).</p>
+<details><summary>편향이 하는 일 한 마디</summary><div>결정 경계를 평행 이동시킨다 (입력이 0이어도 출력 조절)</div></details>
+</div>
+
+<div class="kw">
+<h3>MLP 구조와 파라미터 수</h3>
+<p class="one"><b>한 줄로</b> 입력층 → <b>은닉층</b> → 출력층으로 뉴런 층을 이은 모델. <b>Dense 파라미터 = 입력 × 출력 + 출력</b>.</p>
+<ul><li><b>왜 쌓나</b> 단층은 직선 하나로만 나눈다(XOR 불가). 은닉층이 복잡한 경계를 만든다.</li>
+<li><b>풀이</b> 4 → 5 → 3 = (4×5+5) + (5×3+3) = 25 + 18 = <b>43</b></li>
+<li><b>풀이</b> 784 → 256 → 10 = 200,960 + 2,570 = <b>203,530</b> (Flatten·Dropout은 0)</li></ul>
+<p class="exam"><b>시험</b> 중간 3·20번. 함정은 <b>편향 빼먹기</b> (784×256 = 200,704는 오답, +256 해서 200,960).</p>
+<details><summary>입력 3 → Dense(4) 파라미터 수</summary><div>16 <small>3×4 + 4</small></div></details>
+<details><summary>입력 10 → Dense(8) → Dense(3) 전체</summary><div>115 <small>88 + 27</small></div></details>
+<details><summary>Flatten, Dropout 층의 파라미터 수</summary><div>0, 0</div></details>
+</div>
+
+<div class="kw">
+<h3>출력층 설계 (문제 유형 ↔ 뉴런 수·활성화·손실)</h3>
+<p class="one"><b>한 줄로</b> 은닉층은 늘 ReLU, <b>출력층만 문제 유형에 맞춰</b> 고른다. 교수님 "매우매우 중요, 시험에 내기 너무너무 좋은 주제".</p>
+<table><tr><th>문제</th><th>뉴런·활성화</th><th>손실</th></tr>
+<tr><td>이진 분류</td><td><b>1개 · Sigmoid</b></td><td>Binary CE</td></tr>
+<tr><td>다중 분류(정답 1개)</td><td><b>K개 · Softmax</b></td><td>Categorical CE</td></tr>
+<tr><td>멀티라벨(정답 여러 개)</td><td>K개 · Sigmoid</td><td>Binary CE</td></tr>
+<tr><td>회귀</td><td>1개 · Linear(없음)</td><td>MSE</td></tr></table>
+<p class="exam"><b>시험</b> 거꾸로도 낸다 ("Softmax를 넣었다면 데이터는?" → 다중 분류). 이진 분류 정답은 <b>출력 1개 + Sigmoid</b>.</p>
+<details><summary>스팸 여부 판단 모델의 출력층</summary><div>뉴런 1개 · Sigmoid · Binary Cross-Entropy</div></details>
+<details><summary>손글씨 숫자 0~9 분류 출력층</summary><div>뉴런 10개 · Softmax · Categorical(정수 라벨이면 sparse) CE</div></details>
+</div>
+
+<div class="kw">
+<h3>Softmax</h3>
+<p class="one"><b>한 줄로</b> 로짓(점수)을 <b>0~1 사이, 합이 1인 확률</b>로 바꾼다.</p>
+<ul><li>[2.0, 1.0, 0.1] → 약 [0.66, 0.24, 0.10]. 큰 점수가 큰 확률.</li>
+<li><b>모든 로짓에 같은 상수를 더해도 결과 같음</b>. 그래서 최댓값을 빼서 오버플로를 막는다.</li>
+<li>Softmax는 클래스끼리 <b>경쟁</b>(합 1), Sigmoid는 클래스마다 <b>독립</b>.</li></ul>
+<details><summary>로짓 전체에 +5를 하면 Softmax 출력은?</summary><div>그대로다 (상수 이동 불변)</div></details>
+</div>
+
+<div class="kw">
+<h3>Cross-Entropy</h3>
+<p class="one"><b>한 줄로</b> 정답 클래스에 준 확률 p에 <b>−log p</b>. <b>자신 있게 틀릴수록</b> 벌점이 크다.</p>
+<ul><li>10 클래스에서 아무것도 모르면 −log 0.1 ≈ <b>2.30</b>. 손실이 2.30에서 안 내려가면 학습이 안 되는 것.</li>
+<li>Softmax + CE를 함께 미분하면 출력층 기울기가 <b>예측 − 정답(ŷ − y)</b> 한 줄.</li></ul>
+<details><summary>Softmax + CE 출력층 기울기</summary><div>ŷ − y (예측 − 정답)</div></details>
+</div>
+
+<div class="kw">
+<h3>경사하강과 학습률</h3>
+<p class="one"><b>한 줄로</b> <b>w ← w − η · 기울기</b>. 기울기 반대 방향으로 학습률 η만큼 옮긴다.</p>
+<ul><li><b>학습률</b> 사람이 정하는 하이퍼파라미터. Adam 기본 0.001.</li>
+<li>너무 작음 → 아주 천천히. 적절 → 빠르게 바닥. <b>너무 큼 → 튀거나 NaN(발산)</b>.</li>
+<li><b>역전파</b> 체인룰로 기울기를 출력층에서 입력층 쪽으로 전달. 손계산은 안 낸다.</li></ul>
+<p class="exam"><b>시험</b> 손실 곡선 그래프를 보고 학습률을 올릴지 내릴지 (중간 8·17번).</p>
+<details><summary>손실이 들쭉날쭉 튀다가 NaN. 처방?</summary><div>학습률을 낮춘다 (10배)</div></details>
+</div>
+
+<div class="kw">
+<h3>혼동행렬과 평가지표</h3>
+<p class="one"><b>한 줄로</b> <b>행 = 실제, 열 = 예측</b>. 앞 글자(T/F)는 맞았나, 뒤 글자(P/N)는 뭐라고 예측했나.</p>
+<table><tr><th>지표</th><th>식</th><th>뜻</th></tr>
+<tr><td>Accuracy</td><td>(TP+TN)/전체</td><td>전체 중 맞힌 비율</td></tr>
+<tr><td><b>Precision</b></td><td>TP/(TP+<b>FP</b>)</td><td><b>양성이라 한 것 중</b> 진짜 (예측 열)</td></tr>
+<tr><td><b>Recall</b></td><td>TP/(TP+<b>FN</b>)</td><td><b>진짜 양성 중</b> 잡은 것 (실제 행)</td></tr>
+<tr><td>F1</td><td>2PR/(P+R)</td><td>둘의 조화평균</td></tr></table>
+<ul><li><b>정확도 함정</b> 유병률 10%에서 전부 "음성"이라 해도 정확도 0.9, 그때 <b>Recall 0</b>.</li>
+<li><b>암 검진 → Recall</b>(놓치면 큰일), <b>스팸 → Precision</b>(정상 메일 막으면 큰일).</li></ul>
+<p class="exam"><b>시험</b> "여러 번 말하는데 정답률이 안 좋다". 분모를 헷갈리게 묻는다. 중간 10·11·12번.</p>
+<details><summary>TP 40, FN 10, FP 20, TN 130 의 Recall과 Precision</summary><div>Recall 40/50 = 0.8, Precision 40/60 = 2/3</div></details>
+<details><summary>같은 표의 Accuracy</summary><div>170/200 = 0.85</div></details>
+<details><summary>암 검진에서 높여야 할 지표</summary><div>Recall (FN을 줄여야 함)</div></details>
+</div>
+
+<div class="kw">
+<h3>활성화 함수 Sigmoid · Tanh · ReLU</h3>
+<p class="one"><b>한 줄로</b> 활성화가 없으면 <b>층을 100개 쌓아도 선형 함수 하나</b>. 비선형이 있어야 쌓는 의미가 있다.</p>
+<table><tr><th>함수</th><th>범위</th><th>특징</th></tr>
+<tr><td>Sigmoid</td><td><b>(0, 1)</b></td><td>기울기 최대 <b>0.25</b>, 이진 출력층·게이트</td></tr>
+<tr><td>Tanh</td><td><b>(−1, 1)</b>, 0 중심</td><td>RNN 은닉 상태</td></tr>
+<tr><td>ReLU</td><td>[0, ∞)</td><td><b>양수 기울기 1, 음수 0</b>, 은닉층 표준, 죽은 뉴런</td></tr></table>
+<p class="exam"><b>시험</b> 그래프 보고 구분 (중간 13·14번). 짝 <b>ReLU ↔ He 초기화</b>, <b>Sigmoid·Tanh ↔ Xavier</b>.</p>
+<details><summary>활성화 함수가 없으면?</summary><div>층을 쌓아도 선형 함수 하나와 같다</div></details>
+<details><summary>Tanh 출력 범위 / Sigmoid 기울기 최댓값</summary><div>(−1, 1) / 0.25</div></details>
+</div>
+
+<div class="kw">
+<h3>과적합 · 과소적합과 학습 곡선</h3>
+<p class="one"><b>한 줄로</b> 과적합은 <b>학습 데이터엔 잘 맞는데 새 데이터에선 성능이 떨어지는 것</b> (원인: 파라미터 과다·데이터 부족·노이즈까지 학습). "반드시 시험에 나옴".</p>
+<ul><li><b>과적합 그래프</b> 학습 손실은 계속 내려가는데 <b>검증 손실이 바닥을 찍고 다시 오름</b>. 간격이 벌어짐.</li>
+<li><b>과소적합</b> 둘 다 높은 손실에서 정체 → 유닛·층·epoch 늘리기.</li>
+<li>학습 곡선은 <b>반드시 학습·검증 두 줄</b>로 본다.</li></ul>
+<p class="exam"><b>시험</b> 주관식 15점 틀: <b>현상 이름 → 그래프 근거 → 멈출 epoch(검증 손실 최소) → EarlyStopping 설정 → 처방</b> (중간 28번).</p>
+<details><summary>검증 손실이 epoch 12에서 최소, 이후 상승. 현상과 멈출 곳</summary><div>과적합 · epoch 12 (val_loss 최소)</div></details>
+<details><summary>과적합 처방 3개</summary><div>Dropout ↑, EarlyStopping(val_loss), 데이터 늘리기 (L2, 유닛 줄이기도 가능)</div></details>
+</div>
+
+<div class="kw">
+<h3>정규화 L1 · L2 · Dropout · BatchNorm</h3>
+<p class="one"><b>한 줄로</b> 과적합을 줄이는 방법들. 교수님 "매우매우매우매우 중요, 여러 문제".</p>
+<table><tr><th>기법</th><th>하는 일</th></tr>
+<tr><td><b>L1</b></td><td>손실에 λΣ|w|. 일부 가중치를 <b>0으로 없앰(희소)</b></td></tr>
+<tr><td><b>L2</b></td><td>손실에 λΣw². 가중치를 <b>작게 줄임</b> = Weight Decay</td></tr>
+<tr><td><b>Dropout</b></td><td>학습 중 뉴런을 확률 p로 끔. <b>추론 땐 전부 켬</b>. 앙상블 효과</td></tr>
+<tr><td><b>BatchNorm</b></td><td>층 입력을 <b>평균 0, 분산 1</b>로. 학습 안정·빠름</td></tr>
+<tr><td>데이터 증강 / 조기 종료</td><td>데이터를 인위로 늘림 / 검증 손실 안 줄면 멈춤</td></tr></table>
+<p class="exam"><b>시험</b> L1은 <b>없앤다</b>, L2는 <b>줄인다</b>. Dropout 층 파라미터 0, BatchNorm은 파라미터 있음.</p>
+<details><summary>가중치를 0으로 만들어 변수 선택 효과</summary><div>L1 (Lasso)</div></details>
+<details><summary>Weight Decay와 같은 효과</summary><div>L2</div></details>
+</div>
+
+<div class="kw">
+<h3>Keras MNIST 파이프라인</h3>
+<p class="one"><b>한 줄로</b> 전처리(/255) → 검증셋 분리 → <b>compile</b> → <b>fit</b> → <b>evaluate</b>.</p>
+<ul><li>학습 55,000 · <b>검증 5,000</b>(하이퍼파라미터·조기 종료 판단) · 테스트 10,000(마지막에 한 번).</li>
+<li><b>compile 3요소</b> optimizer · loss · metrics.</li>
+<li>표준화는 <b>학습셋으로만 fit</b> (테스트 정보 누수 방지).</li></ul>
+<pre>model = models.Sequential([
+  layers.Input(shape=(28,28)),
+  layers.Flatten(),
+  layers.Dense(256, activation='relu'),
+  layers.Dropout(0.2),
+  layers.Dense(10, activation='softmax')])
+model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=1e-3),
+  loss='sparse_categorical_crossentropy', metrics=['accuracy'])</pre>
+<p class="exam"><b>시험</b> 단답형 코드 빈칸. <b>따옴표·대소문자·언더바까지 정확히</b> ('relu', 'softmax', 'sparse_categorical_crossentropy').</p>
+<details><summary>Flatten이 하는 일</summary><div>28×28 → 784 일자 벡터 (파라미터 0, 공간 구조를 버림 → CNN의 출발점)</div></details>
+<details><summary>compile의 3요소</summary><div>optimizer, loss, metrics</div></details>
+</div>
+
+<div class="kw">
+<h3>라벨 형식과 손실</h3>
+<p class="one"><b>한 줄로</b> 정수 라벨(3) → <b>'sparse_categorical_crossentropy'</b>, 원-핫([0,0,0,1,…]) → <b>'categorical_crossentropy'</b>.</p>
+<ul><li>계산은 같고 <b>정답을 주는 모양만</b> 다르다. 원-핫은 0과 1뿐이어도 이진 분류가 아니다.</li>
+<li>정수 라벨에 categorical을 쓰면 Shapes incompatible 오류 → sparse로 바꾼다.</li></ul>
+<details><summary>MNIST 라벨(정수 0~9)에 쓰는 손실 문자열</summary><div>'sparse_categorical_crossentropy'</div></details>
+</div>
+
+<div class="kw">
+<h3>batch · epoch · step</h3>
+<p class="one"><b>한 줄로</b> step = 묶음 하나로 가중치를 <b>한 번</b> 고침, epoch = 데이터 <b>전체 한 바퀴</b>. <b>step 수 = 샘플 ÷ batch, 올림</b>.</p>
+<ul><li>55,000 ÷ 128 = 429.7 → <b>430</b> · ÷ 32 → 1,719 · ÷ 512 → 108</li></ul>
+<p class="exam"><b>시험</b> 중간 21번. <b>올림</b>을 잊지 말 것.</p>
+<details><summary>샘플 60,000, batch 256의 1 epoch step 수</summary><div>235 (234.375 올림)</div></details>
+</div>
+
+<div class="kw">
+<h3>EarlyStopping</h3>
+<p class="one"><b>한 줄로</b> 검증 지표가 정해진 횟수 동안 안 좋아지면 학습을 멈추는 <b>콜백</b>.</p>
+<ul><li><b>monitor</b> 볼 지표('val_loss') · <b>patience</b> 연속 몇 번 못 넘으면 멈춤 · <b>restore_best_weights=True</b> 최고 epoch 가중치로 복원.</li>
+<li><b>규칙</b> 최고 epoch b, patience p → <b>b + p에서 멈춤, 가중치는 b</b>.</li></ul>
+<pre>early_stop = tf.keras.callbacks.EarlyStopping(
+  monitor='val_loss', patience=3, restore_best_weights=True)
+model.fit(..., callbacks=[early_stop])</pre>
+<p class="exam"><b>시험</b> 중간 27번 빈칸 정답 ㉠ 'val_loss' ㉡ patience ㉢ restore_best_weights ㉣ early_stop. "시험에 내기 편한 요소".</p>
+<details><summary>patience 3, epoch 7이 최고, 이후 개선 없음. 멈추는 epoch / 남는 가중치</summary><div>10 / epoch 7</div></details>
+</div>
+
+<div class="kw">
+<h3>옵티마이저와 Dropout 동작 시점</h3>
+<p class="one"><b>한 줄로</b> <b>Adam = Momentum + RMSProp</b>, 기본값. 가장 중요한 하이퍼파라미터는 <b>학습률</b>.</p>
+<ul><li>SGD 기본 · Momentum 관성 · RMSProp 학습률 자동 조절 · Adam 둘 다.</li>
+<li><b>Dropout은 학습 때만</b> 켜진다. 그래서 첫 epoch에 <b>학습 정확도 < 검증 정확도</b>(0.901 < 0.956)가 정상.</li></ul>
+<p class="exam"><b>시험</b> "은근히 헷갈릴 것" (중간 23번).</p>
+<details><summary>학습 정확도가 검증 정확도보다 낮은 이유</summary><div>Dropout이 학습 때만 뉴런을 꺼서 (평가 땐 전부 켬)</div></details>
+<details><summary>Adam은 무엇과 무엇을 합친 것</summary><div>Momentum + RMSProp</div></details>
+</div>
+</section>
+
+<section id="ch4"><h2>B. Ch4 하이퍼파라미터 조정과 기울기 소실·폭주</h2><p class="pts">기말 범위 70점 중 대면 수업 장. 교수님 '처방 부분이 무지무지 중요'</p>
+
+<div class="kw">
+<h3>모델 경량화 예산(budget)</h3>
+<p class="one"><b>한 줄로</b> 정확도는 지키며 <b>파라미터 수·메모리·추론 지연</b> 상한을 동시에 맞추는 일이다.</p>
+<ul><li><b>왜</b> 모바일·센서에는 용량과 속도 제한이 있다. 미션 2 예산은 파라미터 ≤ 110,000, 지연 ≤ 1.5 ms(배치 1, CPU), 정확도 ≥ 97.5%를 <b>동시에</b> 만족해야 PASS다.</li>
+<li><b>언제·어떻게</b> <b>메모리 = 파라미터 × 4 byte</b>(float32). 203,530 × 4 = 814,120 byte(약 0.78 MB). 지연은 배치 1에서 파라미터보다 <b>층·BN 같은 연산 노드 수</b>가 좌우한다.</li>
+<li>L2-112-64-BN은 파라미터가 적고 정확도 최고(0.9797)지만 지연 2.30 ms라 교수가 "패스가 아니다"라고 정정했다.</li></ul>
+<p class="exam"><b>시험</b> 파라미터 예산은 학습 <b>전에</b> 판정되고 지연은 <b>재야만</b> 안다. 예산은 학습 시간이 아니라 추론 기준. "파라미터 vs 정확도" 그래프 "되게 중요"(43:31).</p>
+<details><summary>float32 모델 파라미터 203,530개의 메모리(byte)는?</summary><div>203,530 × 4 = 814,120 byte.</div></details>
+</div>
+
+<div class="kw">
+<h3>층별 파라미터 수 손계산(Dense·BatchNormalization·Dropout)</h3>
+<p class="one"><b>한 줄로</b> <b>Dense = in×out + out</b>, <b>BN = 4×C</b>, <b>Dropout = 0</b>.</p>
+<ul><li><b>왜</b> BN 4C 중 학습되는 건 γ·β(2C), 이동 평균·이동 분산(2C)은 <b>Non-trainable</b>이다. Flatten·Activation도 0.</li>
+<li><b>언제·어떻게</b> L1-128-BN은 784×128+128 = 100,480, BN 512, 128×10+10 = 1,290 → <b>102,282</b>(Non-trainable 256).</li>
+<li>예산 역산. 1층+BN은 799h + 10 ≤ 110,000 → <b>h = 137</b>(109,473개, 138이면 110,272로 초과).</li></ul>
+<p class="exam"><b>시험</b> 흔한 실수는 편향 "+out" 빠뜨리기, BN을 2C만 세기. Dropout 비율을 바꿔도 파라미터 수는 그대로. 첫 Dense가 전체의 95% 이상.</p>
+<details><summary>Dense(784→64)→BN→ReLU→Dropout(0.3)→Dense(64→10) 총 파라미터는?</summary><div>50,240 + 256 + 650 = 51,146.</div></details>
+<details><summary>Dense(784→100)+BN+Dense(100→10)은?</summary><div>78,500 + 400 + 1,010 = 79,910.</div></details>
+</div>
+
+<div class="kw">
+<h3>하이퍼파라미터의 우선순위와 탐색(hyperparameter)</h3>
+<p class="one"><b>한 줄로</b> 사람이 학습 전에 정하는 값이고, 순위는 <b>①학습률 ②층·유닛 수 ③정규화 ④batch·옵티마이저 ⑤초기화·활성함수</b>다.</p>
+<ul><li><b>왜</b> 학습률 하나로 val_acc가 0.174(lr 1.0)~0.966(lr 1e-2)으로 갈린다. 너무 작으면 느리고 너무 크면 발산한다.</li>
+<li><b>언제·어떻게</b> 순위는 <b>뒤집힌다</b>. 20층이면 sigmoid+Glorot 0.113, ReLU+He 0.943이라 초기화·활성함수가 <b>1순위</b>가 된다. 탐색은 수동(하나씩), Grid(조합 폭발), Random(같은 예산이면 대개 grid보다 나음), Bayesian/Hyperband.</li></ul>
+<p class="exam"><b>시험</b> "표를 단순히 외우면 안 돼요 … 문제 내지 않습니다"(46:10). "왜 깊으면 초기화·활성함수가 1순위인가"를 설명할 것. 하이퍼파라미터(lr, h) vs 파라미터(가중치, γ·β) 구분.</p>
+<details><summary>깊어지면 초기화·활성함수가 1순위가 되는 이유는?</summary><div>곱해지는 횟수가 늘어 f′·w의 크기가 지수적으로 작용하기 때문.</div></details>
+</div>
+
+<div class="kw">
+<h3>역전파에서 층마다 곱해지는 배율(r)</h3>
+<p class="one"><b>한 줄로</b> 한 층을 거꾸로 지날 때마다 <b>r = f′(z) × w</b>가 곱해져 첫 층엔 <b>rⁿ</b>이 도착한다.</p>
+<ul><li><b>왜</b> r &lt; 1이 반복되면 0(<b>소실</b>), r &gt; 1이면 무한대(<b>폭주</b>), r ≈ 1이어야 깊어도 전달된다.</li>
+<li><b>언제·어떻게</b> 0.5¹⁰ ≈ 0.00098, 0.9²⁰ ≈ 0.12, 1.2¹⁰ ≈ 6.2배, 1.2²⁰ ≈ 38배.</li>
+<li>δˡ = ∂L/∂zˡ(층에 도착한 오차 신호). δ ≈ 0이면 소실. δˡ = (Wˡ⁺¹ᵀδˡ⁺¹) ⊙ f′(zˡ)는 r을 한 번 곱하는 것.</li></ul>
+<p class="exam"><b>시험</b> 두 인자(활성함수 미분값 × 가중치) "요게 중요합니다"(58:15). δ 정의 "기억해야 돼요"(14:21). 자코비안 곱은 외울 필요 없음.</p>
+<details><summary>한 층의 배율 r을 정하는 두 인자는?</summary><div>f′(z)(활성함수가 정함)와 w(초기화가 정함).</div></details>
+<details><summary>δˡ의 정의는?</summary><div>δˡ = ∂L/∂zˡ.</div></details>
+</div>
+
+<div class="kw">
+<h3>활성화 함수의 기울기·포화(saturation)</h3>
+<p class="one"><b>한 줄로</b> sigmoid의 f′는 <b>최대 0.25</b>이고, |z|가 크면(대략 |z| &gt; 4) 그래프가 평평해져 <b>f′ ≈ 0(포화)</b>이 된다.</p>
+<ul><li><b>왜</b> sigmoid′ = σ(1−σ), σ = 0.5일 때 0.5×0.5 = 0.25. tanh 최대 1, ReLU는 켜진 경로 1·꺼진 경로 0(죽은 ReLU).</li>
+<li><b>언제·어떻게</b> 10층 사슬(Ch4 p.21). sigmoid w=1은 r≈0.22 → 2.8e-07, <b>w=4는 포화로 r≈0.076 → 6e-12</b>(더 빠른 소실). ReLU w=1은 1, w=1.5는 57.7(폭주).</li></ul>
+<p class="exam"><b>시험</b> sigmoid에서 w를 키우는 건 해법이 아니다(포화). 순전파가 죽으면 역전파도 죽는다 → 활성함수와 초기화는 세트(ReLU↔He, tanh↔Xavier).</p>
+<details><summary>sigmoid 도함수 최대값과 그때 σ는?</summary><div>0.25, σ = 0.5(z = 0).</div></details>
+</div>
+
+<div class="kw">
+<h3>층 수와 기울기 크기의 관계</h3>
+<p class="one"><b>한 줄로</b> 배율이 n번 곱해지므로 기울기는 층 수에 <b>지수적으로</b> 줄거나 는다.</p>
+<ul><li><b>왜</b> sigmoid 최선(w=1)이어도 0.25ⁿ. 2층 1/16, 10층 1/1,048,576(약 9.5e-7), 20층 약 9.1e-13.</li>
+<li><b>언제·어떻게</b> 실측(Ch4 p.15). sigmoid+Glorot 2층 0.928, 6층 0.876, <b>12·20층 0.113</b>(찍기). 20층 첫 층 기울기 <b>3.7e-13</b>, ReLU+He 20층은 0.54(정확도 0.943).</li></ul>
+<p class="exam"><b>시험</b> "6층까지는 sigmoid도 버티지만 12층부터 무너진다". 소실은 <b>훈련 손실부터</b> 안 준다. 과적합(train↓ val↑)과 구분.</p>
+<details><summary>sigmoid 10층에서 첫 층 기울기 상한은 몇 배?</summary><div>0.25¹⁰ = 1/1,048,576(약 100만분의 1).</div></details>
+</div>
+
+<div class="kw">
+<h3>기울기 폭주(exploding gradient) — 같은 식의 반대쪽 끝</h3>
+<p class="one"><b>한 줄로</b> 배율이 <b>1보다 크면</b> rⁿ이 지수적으로 커져 손실·가중치가 발산하고 NaN이 된다.</p>
+<ul><li><b>왜</b> W의 최대 특이값 &gt; 1, <b>큰 학습률</b>, 정규화 안 한 입력·큰 초기화, <b>긴 시퀀스 RNN</b>(시간마다 같은 W를 곱함).</li>
+<li><b>언제·어떻게</b> 1.2²⁰ ≈ 38배. 증상이 소실보다 요란(NaN)하지만 대처는 즉각적(clipping 한 줄).</li></ul>
+<p class="exam"><b>시험</b> "1보다 크면 폭주, 1보다 작으면 베니싱"(11/16 복습). 11/30 "CNN과 기울기 소실·폭주에서 판가름".</p>
+<details><summary>RNN이 폭주에 취약한 이유는?</summary><div>시간마다 같은 W를 반복해 곱해 시퀀스 길이 = 곱하는 횟수이기 때문.</div></details>
+</div>
+
+<div class="kw">
+<h3>폭주 증상과 감지 방법·grad norm</h3>
+<p class="one"><b>한 줄로</b> 손실이 튀다 폭증, <b>NaN/inf</b>, grad norm이 <b>1e3~1e6</b>으로 튄다. grad norm = <b>√(Σ‖gᵢ‖²)</b>.</p>
+<ul><li><b>왜</b> Keras는 학습 중 기울기를 안 보여 주므로 직접 기록한다. 소실 1e-4 이하, 폭주 1e3 이상이면 경보.</li>
+<li><b>언제·어떻게</b> <code>TerminateOnNaN()</code>, GradProbe, <code>TensorBoard(histogram_freq=1)</code>, <code>tf.debugging.check_numerics</code>. global norm은 <code>tf.linalg.global_norm(grads)</code>.</li></ul>
+<p class="exam"><b>시험</b> 학습 곡선 두 줄 + <b>grad norm 한 줄</b>을 같이 본다. "데이터 문제냐 최적화 문제냐"를 가르는 첫 기준.</p>
+<details><summary>NaN이 나오면 즉시 학습을 멈추는 Keras 콜백은?</summary><div>tf.keras.callbacks.TerminateOnNaN().</div></details>
+</div>
+
+<div class="kw">
+<h3>가중치 초기화 Xavier(Glorot)·He</h3>
+<p class="one"><b>한 줄로</b> 층을 지나도 <b>분산(퍼짐)이 유지</b>되게 가중치 난수 스케일을 맞추는 규칙이다.</p>
+<ul><li><b>왜</b> Xavier Var = <b>2/(fan_in+fan_out)</b>(sigmoid·tanh, Keras Dense 기본 <code>glorot_uniform</code>). He Var = <b>2/fan_in</b>(ReLU). ReLU가 절반을 0으로 만들어 줄어든 분산을 <b>2배로 보정</b>.</li>
+<li><b>언제·어떻게</b> Dense(784→256)이면 He 2/784 = 1/392, Xavier 2/1,040 = 1/520. ReLU 10층 퍼짐은 Xavier 0.79→0.03, He 0.84→0.50.</li></ul>
+<p class="exam"><b>시험</b> "He가 Keras 기본값"은 <b>틀림</b>(기본은 glorot_uniform). 초기화는 W 크기를 맞춰 <b>소실·폭주 둘 다</b> 다룬다. 편향은 0으로 시작.</p>
+<details><summary>He 초기화 분산과 짝 활성함수는?</summary><div>2/fan_in, ReLU 계열.</div></details>
+</div>
+
+<div class="kw">
+<h3>Batch Normalization·Residual(Skip) 연결</h3>
+<p class="one"><b>한 줄로</b> BN은 배치마다 평균 0·분산 1로 맞춘 뒤 γ·β로 조절, Residual은 <b>y = F(x) + x</b> 지름길이다.</p>
+<ul><li><b>왜</b> BN은 활성 분포를 비포화 영역에 둬 <b>f′을 지키고</b> 큰 lr을 허용한다. 추론 땐 이동 평균·분산 사용. Residual은 <b>∂y/∂x = ∂F/∂x + I</b>라 항등 항이 남아 곱 경로를 짧게 한다.</li>
+<li><b>언제·어떻게</b> BN 위치는 <code>Dense(activation=None) → BN → Activation('relu')</code>. RNN·Transformer는 LayerNorm. Residual은 shape가 같아야 더한다(<code>layers.Add()</code>).</li>
+<li>20층 Residual 단독은 첫 층 기울기 7,464로 오히려 커졌다(0.788) → <b>잔차 + 정규화는 세트</b>.</li></ul>
+<p class="exam"><b>시험</b> BN·Residual은 <b>소실 주 대상</b>. BN 모델에서 train acc &lt; val acc는 학습 땐 배치 통계·Dropout이 켜져 있어서.</p>
+<details><summary>Residual이 소실을 막는 식은?</summary><div>∂y/∂x = ∂F/∂x + I. F의 기울기가 0이어도 I가 남는다.</div></details>
+</div>
+
+<div class="kw">
+<h3>Gradient clipping(clipnorm·clipvalue)·학습률과 스케줄러</h3>
+<p class="one"><b>한 줄로</b> 큰 기울기를 c로 <b>잘라</b> 걸음을 제한한다. <b>폭주만 막고 소실엔 효과 없다</b>.</p>
+<ul><li><b>왜</b> clipnorm은 <b>변수마다</b> ‖g‖ ≤ c(방향 유지), clipvalue는 <b>성분마다</b> |gᵢ| ≤ c(방향 바뀔 수 있음), global_clipnorm은 전체 합친 노름. 공식 g ← g·min(1, c/‖g‖).</li>
+<li><b>언제·어떻게</b> g = (3,4), c = 1이면 ‖g‖ = 5 → (0.6, 0.8). clipvalue 1이면 (1,1). grad norm 0.3이면 변화 없음. 시작값 clipnorm 1.0.</li>
+<li>lr을 낮추는 것만으로 폭주가 사라지는 경우가 많다(첫 시도 lr 절반). ReduceLROnPlateau(가장 쉬움), Step decay, Warmup+Cosine(초기 폭주 방지), Exponential.</li></ul>
+<p class="exam"><b>시험</b> 작은 성분 수천 개가 모인 큰 벡터는 clipvalue로 못 막고 clipnorm으로 막는다. 적용 순서 lr 절반 → clipnorm 1.0 → 초기화·활성함수 → BN → Residual → 데이터 의심.</p>
+<details><summary>g = (3,4)에 clipnorm=1.0을 적용하면?</summary><div>(0.6, 0.8). 길이 1, 방향 유지.</div></details>
+</div>
+
+<div class="kw">
+<h3>각 처방이 소실·폭주 중 무엇을 다루는가</h3>
+<p class="one"><b>한 줄로</b> f′·W·경로를 고치면 <b>소실</b> 쪽, 걸음을 자르거나 줄이면 <b>폭주</b> 쪽이다.</p>
+<table><tr><th>처방(고치는 인자)</th><th>소실</th><th>폭주</th></tr>
+<tr><td>ReLU 계열 (f′)</td><td>주 대상</td><td>—</td></tr>
+<tr><td>He·Xavier 초기화 (W 크기)</td><td>O</td><td>O</td></tr>
+<tr><td>BatchNorm·LayerNorm (f′)</td><td>주 대상</td><td>보조</td></tr>
+<tr><td>Residual (곱 경로)</td><td>주 대상</td><td>보조(BN과 세트)</td></tr>
+<tr><td>Gradient clipping (스텝)</td><td>효과 없음</td><td>전용</td></tr>
+<tr><td>학습률↓·스케줄러 (스텝)</td><td>—</td><td>전용</td></tr>
+<tr><td>LSTM/GRU 게이팅 (시간 곱)</td><td>O</td><td>O(clipping 병행)</td></tr></table>
+<p class="exam"><b>시험</b> "폭주에만 쓰는 처방"은 <b>clipping</b>. 초기화는 양쪽 모두. 이 표가 "무지무지 중요"(15:33).</p>
+<details><summary>clipping이 소실에 효과 없는 이유는?</summary><div>큰 기울기를 자를 뿐 작은 기울기를 키우지 않기 때문.</div></details>
+</div>
+
+<div class="kw">
+<h3>GradProbe — global grad norm과 층별 기울기</h3>
+<p class="one"><b>한 줄로</b> epoch 끝마다 <b>고정된 256장</b>으로 기울기를 구해 global norm을 기록하는 Keras 콜백이다.</p>
+<ul><li><b>왜</b> 같은 데이터로 재야 배치 차이가 아니라 <b>모델 변화만</b> 보인다. <code>on_epoch_end</code>에서 <code>GradientTape</code>, <code>training=True</code>, <code>tf.linalg.global_norm</code>.</li>
+<li><b>언제·어떻게</b> global norm은 하나의 크기라 <b>어느 층이 죽었는지 모른다</b>. 그래서 커널마다 ‖∂L/∂W‖를 따로 보는 층별 기울기가 필요하다.</li></ul>
+<p class="exam"><b>시험</b> global norm이 보는 값 = <code>global_clipnorm</code>이 보는 값(clipnorm은 변수별).</p>
+<details><summary>GradProbe가 x[:256]을 고정하는 이유는?</summary><div>배치 차이를 없애고 모델 변화만 보려고.</div></details>
+</div>
+
+<div class="kw">
+<h3>실습 A 소실 유도(BAD) vs 개선(GOOD)</h3>
+<p class="one"><b>한 줄로</b> BAD = sigmoid + RandomNormal(σ=1.0) + SGD(1e-2), GOOD = ReLU + he_normal + BN + Dropout(0.2) + Adam(1e-3). 둘 다 은닉 256 하나.</p>
+<ul><li><b>왜</b> 결과 테스트 <b>0.8646 vs 0.9775</b>. global norm은 둘 다 약 0.3으로 비슷. 층별로 보면 BAD 첫 층 0.061 / 출력층 0.312로 <b>첫 층이 1/5</b>. 차이는 크기가 아니라 <b>분포</b>.</li>
+<li><b>언제·어떻게</b> σ=1.0이라 z가 커져(표준편차 약 9.4) sigmoid가 포화(|z|&gt;4 뉴런 65.4%). Ablation에서 하나만 되돌리면 Adam→SGD가 가장 크게 떨어졌다(0.9386). 1층에선 버티지만 깊으면 각각 치명적.</li></ul>
+<p class="exam"><b>시험</b> 은닉층이 하나라 "완만한 소실". "기울기 크기가 정상이면 학습도 정상"은 아니다. GOOD 파라미터 204,554(Non-trainable 512).</p>
+<details><summary>global norm이 비슷한데 BAD가 느린 이유는?</summary><div>층별로 보면 첫 층 기울기가 출력층의 약 1/5이라 앞단이 거의 안 바뀐다.</div></details>
+</div>
+
+<div class="kw">
+<h3>실습 B SimpleRNN 패리티 — clipping 유무와 옵티마이저</h3>
+<p class="one"><b>한 줄로</b> 0/1 <b>150개</b>의 1 개수가 짝(0)·홀(1)인지 맞히는 과제로, 150스텝 전체를 기억해야 한다.</p>
+<ul><li><b>왜</b> SimpleRNN(64, tanh), RandomNormal(0.5), orthogonal 순환 초기화, Adam(2e-3). clip 모델은 <code>clipnorm=1.0</code> 한 줄만 다르다.</li>
+<li><b>언제·어떻게</b> <b>Adam</b>은 no-clip 0.4865, clip 0.4975로 둘 다 찍기(손실 ln2 ≈ 0.693). 적응 학습률이라 grad norm이 1을 안 넘어(0.07~0.28) clipping이 개입할 일이 없었다.</li>
+<li><b>SGD(1.0)</b>면 no-clip 손실 3.7 → <b>5.7 발산</b>, clipnorm은 1.3~1.8로 억제. 클리핑 전 grad norm 최대 <b>729</b>. 정확도는 둘 다 약 0.5.</li></ul>
+<p class="exam"><b>시험</b> 폭주가 보이는 건 기울기가 걸음에 그대로 실리는 SGD·RMSprop. <b>clipping은 폭주를 막을 뿐 기억을 주지 않는다</b> → LSTM/GRU. 실습 A는 층 방향, B는 시간 방향 곱.</p>
+<details><summary>Adam에서 clipnorm을 넣어도 결과가 같았던 이유는?</summary><div>적응 학습률이라 grad norm이 1을 거의 넘지 않아 클리핑이 개입할 일이 없었다.</div></details>
+</div>
+
+<div class="kw">
+<h3>진단 체크리스트 증상→원인→확인→처방</h3>
+<p class="one"><b>한 줄로</b> 증상만 보고 <b>원인·확인·처방</b>을 고르는 표다(Ch4 p.46).</p>
+<ul><li><b>소실</b> loss가 처음부터 안 줄고 정체 → sigmoid/tanh 포화·큰 초기화·너무 깊음 → 앞층 ‖∂L/∂W‖ ≪ 뒷층 → ReLU+He → BN → 층↓/Residual.</li>
+<li><b>폭주</b> loss가 튀다 NaN/inf → 큰 lr·큰 초기화·긴 RNN → grad norm 급증 → clipnorm 1.0 → lr↓ → 초기화 σ↓ → LSTM/GRU·LayerNorm.</li>
+<li><b>그 밖</b> train↓ val↑는 과적합(Dropout·L2·EarlyStopping). 특정 epoch 뒤 급락은 lr 과대·죽은 ReLU(lr 스케줄, Leaky ReLU). 실행마다 차이 크면 시드 3개 반복.</li></ul>
+<p class="exam"><b>시험</b> 과적합은 기울기 문제가 아니다. RNN 길이를 늘리자 실패하면 clipping + orthogonal + LSTM/GRU.</p>
+<details><summary>loss가 튀다 NaN이 되면 원인과 첫 처방은?</summary><div>폭주. grad norm 확인 후 clipnorm 1.0·lr 낮추기.</div></details>
+</div>
+</section>
+
+<section id="ch5"><h2>C. Ch5 합성곱 신경망 (CNN)</h2><p class="pts">기말 범위 대면 수업 장. 교수님 'CNN과 기울기 소실·폭주에서 판가름'</p>
+
+<div class="kw">
+<h3>MLP·CNN·RNN·Transformer 비교</h3>
+<p class="one"><b>한 줄로</b> 데이터에 어떤 <b>구조</b>가 있느냐로 고른다. MLP는 구조 없음, <b>CNN은 가까운 것끼리</b>, RNN은 앞에서 뒤로, Transformer는 모두와 모두.</p>
+<ul><li><b>왜</b> 데이터 모양에 맞는 층이어야 적은 파라미터로 잘 배운다. 이미지는 공간, 문장은 순서가 구조다.</li>
+<li><b>언제·어떻게</b> MLP는 표 데이터, CNN은 이미지, RNN은 텍스트·음성, Transformer는 번역·대형 언어모델.</li>
+</ul>
+<p class="exam"><b>시험</b> 교수는 CNN의 핵심을 <b>지역적 패턴 학습</b>이라 했고, 지역 패턴은 공간뿐 아니라 시간에도 있다(머신러닝10 05:51).</p>
+</div>
+
+<div class="kw">
+<h3>MLP의 한계, Flatten과 공간 구조(Spatial structure)</h3>
+<p class="one"><b>한 줄로</b> Flatten이 28×28을 784칸 한 줄로 펴는 순간 "어느 픽셀이 어느 픽셀 옆인가"라는 <b>공간 구조가 사라진다</b>.</p>
+<ul><li><b>왜</b> Dense에게 픽셀 (3,4)와 (3,5)는 이웃이 아니라 그냥 입력 4번, 5번이다. 같은 획이 옆으로 가면 다른 입력이 된다.</li></ul>
+<p class="exam"><b>시험</b> "요 말이 되게 중요해요. 공간적인 구조가 당연히 유실됩니다"(머신러닝10 11:52). 공간 구조가 중요하다는 말은 가까운 픽셀끼리의 연관이 중요하다는 뜻.</p>
+<details><summary>Flatten 때문에 MLP가 잃는 것 두 가지는?</summary><div>공간 구조(이웃 관계). 그리고 입력이 커지면 파라미터가 폭발한다.</div></details>
+</div>
+
+<div class="kw">
+<h3>이동 실험 (MLP vs CNN)</h3>
+<p class="one"><b>한 줄로</b> 다시 학습하지 않고 테스트 숫자만 오른쪽으로 옮기면 <b>3 px에서 MLP 0.981→0.647, CNN 0.993→0.894</b>.</p>
+<ul><li><b>왜</b> MLP는 위치가 다르면 다른 입력이다. CNN은 같은 커널이 어디서든 같은 패턴에 반응하고(가중치 공유), 풀링이 작은 이동을 흡수한다.</li>
+<li><b>처방</b> 데이터 증강(RandomTranslation)을 넣자 3 px 0.989, 4 px 0.982로 올랐다.</li></ul>
+<p class="exam"><b>시험</b> 셀프 체크 Q3 그대로 주관식 후보. 답 뼈대는 "Flatten 뒤 Dense엔 위치가 다르면 다른 입력, CNN은 <b>가중치 공유 + 풀링</b>".</p>
+<details><summary>3 px 이동 시 MLP와 CNN 정확도는?</summary><div>MLP 0.647, CNN 0.894.</div></details>
+</div>
+
+<div class="kw">
+<h3>지역성·가중치 공유·계층적 표현 (Locality, Weight sharing, Hierarchical representation)</h3>
+<p class="one"><b>한 줄로</b> CNN의 세 아이디어. 커널은 <b>이웃만 보고</b>, <b>같은 커널로 전체를 훑고</b>, 층을 쌓아 <b>선→부분→전체</b>로 조합한다.</p>
+<ul><li><b>지역성</b> 출력 한 칸은 커널과 겹친 몇 칸에만 연결된다. 모서리·질감은 이웃 픽셀이 만든다.</li>
+<li><b>가중치 공유</b> 커널은 움직여도 값이 안 바뀐다. 그래서 이동에 강하고, 파라미터가 입력 크기와 무관하다.</li>
+<li><b>계층적 표현</b> Conv→ReLU→Pool 묶음을 쌓는다. 1층 커널은 엣지 탐지기, 깊을수록 맵은 작아지고(28→14) 채널은 는다(32→64).</li></ul>
+<p class="exam"><b>시험</b> "너무 너무 너무 너무 중요합니다"(16:52). 세 성질을 <b>부품(커널·슬라이딩·풀링)으로 설명</b>하길 원했다(52:13). 제일 강력한 건 지역성(54:36). 주관식 1순위.</p>
+<details><summary>세 아이디어와 각각을 만드는 부품은?</summary><div>지역성=작은 커널, 가중치 공유=같은 커널 슬라이딩, 계층적 표현=Conv·ReLU·Pool 반복 쌓기.</div></details>
+</div>
+
+<div class="kw">
+<h3>채널·커널(필터)·특성 맵 (Channel, Kernel, Feature map)</h3>
+<p class="one"><b>한 줄로</b> 이미지는 (H, W, <b>채널</b>), <b>커널</b>은 훑는 작은 가중치 행렬, 겹친 칸끼리 <b>곱해 모두 더한</b> 결과가 <b>특성 맵</b>.</p>
+<ul><li><b>채널</b> 흑백 1, 컬러 RGB 3. Keras는 channels_last (batch, H, W, C).</li>
+<li>풀이 예. 입력 첫 3×3 [1 2 3 / 2 1 0 / 3 0 1], 커널 [1 0 1 / 1 0 1 / 0 1 0] → 1+3+2+0+0 = <b>6</b>. 5×5에 3×3을 한 칸씩 → 3×3 = 9 스텝.</li></ul>
+<p class="exam"><b>시험</b> "그냥 우리 외웁시다. 앞으로 계속 나오니까"(29:44). 계산은 겹친 칸 곱의 합.</p>
+<details><summary>5×5 입력에 3×3 커널, 스트라이드 1이면 특성 맵과 스텝 수는?</summary><div>3×3, 9 스텝.</div></details>
+</div>
+
+<div class="kw">
+<h3>스트라이드·패딩 (Stride, Padding: valid/same)</h3>
+<p class="one"><b>한 줄로</b> <b>스트라이드</b>는 커널이 한 번에 움직이는 칸 수, <b>패딩</b>은 가장자리에 0을 덧대 크기를 유지하는 것.</p>
+<ul><li><b>스트라이드</b> 키우면 맵이 빨리 작아져 연산은 줄지만 세밀한 위치 정보를 잃는다.</li>
+<li><b>패딩</b> 5×5에 1폭 제로 패딩 → <b>7×7</b>, 여기에 3×3·S1 → 5×5(보존). 보존 폭 P = (K−1)/2.</li>
+<li><b>Keras</b> <code>valid</code>(기본)=패딩 없음, 줄어듦. <code>same</code>=출력 ceil(I/S), S1이면 입력과 같다.</li></ul>
+<p class="exam"><b>시험</b> 패딩 퀴즈 "5×5에 패딩 1이면 7×7" 가능(32:56). 함정 둘. same이어도 S2면 반쯤 줄어든다. 패딩은 크기 <b>유지</b>, 풀링은 <b>축소</b>.</p>
+<details><summary>28×28, 3×3, S1에서 valid와 same 출력은?</summary><div>valid 26×26, same 28×28.</div></details>
+</div>
+
+<div class="kw">
+<h3>특성 맵 크기 계산</h3>
+<p class="one"><b>한 줄로</b> <b>O = floor((I − K + 2P) / S) + 1</b>. valid는 P=0, <b>same은 ceil(I/S)</b>.</p>
+<ul><li><b>순서</b> ① I−K+2P ② S로 나눈 몫만(자투리 버림) ③ +1. 풀링도 같은 공식(2×2면 K=2, S=2).</li>
+<li>예1. 28, K3, S1, valid → 25+1 = <b>26</b>.</li>
+<li>예2. 7, K3, S2, P0 → floor(4/2)+1 = <b>3</b>.</li>
+<li>예3. 7, K3, S2, same → ceil(3.5) = <b>4</b>.</li>
+<li>예4. 10, K3, S2, P1 → floor(9/2)+1 = <b>5</b>.</li>
+<li>실습 모델(same) 28→28→풀 14→14→풀 7. Flatten 7·7·64 = <b>3,136</b>.</li></ul>
+<p class="exam"><b>시험</b> "입력 몇 개고 커널은 어떻고 스트라이드가 어땠을 때 특성 맵 크기는?" 출제 예고(31:51). "너무 복잡하게는 안 됩니다".</p>
+<details><summary>9×9, 3×3, S2, P0 출력은?</summary><div>floor(6/2)+1 = 4 → 4×4.</div></details>
+</div>
+
+<div class="kw">
+<h3>Conv2D의 가중치·편향, 파라미터 수, 다채널 합성곱</h3>
+<p class="one"><b>한 줄로</b> 가중치는 커널 원소, 편향은 <b>커널마다 1개</b>. <b>파라미터 = (K×K×C_in + 1) × C_out</b>.</p>
+<ul><li><b>편향</b> 커널 결과의 모든 원소에 같은 값을 더한다. [[3,3],[5,1]] + 5 = [[8,8],[10,6]].</li>
+<li><b>다채널</b> 입력 채널 수 = 커널 채널 수. 채널별 합성곱 결과를 <b>모두 더해</b> 맵 1장. 커널 C_out개면 출력 채널 C_out.</li>
+<li>예1. (28,28,1), 3×3×32 → (9+1)×32 = <b>320</b>. 예2. C_in 32, 3×3×64 → 289×64 = <b>18,496</b>.</li>
+<li>예3. 32×32×3, 5×5×16 → 76×16 = <b>1,216</b>. 입력 크기 32×32는 안 들어간다.</li></ul>
+<p class="exam"><b>시험</b> "서로 다른 3개의 커널이 아니라 <b>3개의 채널을 가진 한 개의 커널</b>"(44:19). 함정은 C_in이 <b>바로 앞 층의 출력 채널</b>이라는 것(두 번째 Conv는 32), 편향은 칸마다가 아니라 커널마다.</p>
+<details><summary>(14,14,32)에 Conv2D(16, 3×3, same)의 출력과 파라미터는?</summary><div>(14,14,16), (3·3·32+1)·16 = 4,624.</div></details>
+</div>
+
+<div class="kw">
+<h3>풀링 (Max / Average pooling)</h3>
+<p class="one"><b>한 줄로</b> 특성 맵을 줄이는 다운샘플링. 2×2 창에서 <b>최댓값</b>(Max) 또는 <b>평균</b>(Average).</p>
+<ul><li><b>왜</b> 계산을 줄이고 위치 민감도를 낮춰 작은 이동을 흡수한다.</li>
+<li><b>특징</b> 학습 가중치 <b>0개</b>, 채널 수 <b>그대로</b>, 공간 크기만 절반.</li></ul>
+<p class="exam"><b>시험</b> "풀링 이게 중요합니다"(44:19). Q4 "MaxPooling2D((2,2)) 뒤 채널과 파라미터는?" → 채널 그대로, 0. "채널을 절반으로"는 틀린 보기.</p>
+<details><summary>(14,14,64)에 MaxPooling2D((2,2))를 지나면?</summary><div>(7,7,64), 파라미터 0.</div></details>
+</div>
+
+<div class="kw">
+<h3>실습 모델 구성 코드 (Conv2D·MaxPooling2D·Flatten·Dense·Dropout)</h3>
+<p class="one"><b>한 줄로</b> 3장 MNIST에서 <b>두 군데만</b> 바뀐다. 채널 축 추가와 모델 구성.</p>
+<pre>x_trn_cnn = x_trn[..., np.newaxis]   # (N,28,28,1)
+layers.Input(shape=(28, 28, 1)),
+layers.Conv2D(32, (3,3), activation='relu', padding='same'),
+layers.MaxPooling2D((2,2)),          # 28 -> 14
+layers.Conv2D(64, (3,3), activation='relu', padding='same'),
+layers.MaxPooling2D((2,2)),          # 14 -> 7
+layers.Flatten(),                    # 3136
+layers.Dense(128, activation='relu'),
+layers.Dropout(0.5),
+layers.Dense(10, activation='softmax')
+compile(Adam(1e-3), loss='sparse_categorical_crossentropy')</pre>
+<ul><li><b>왜 same</b> 합성곱 뒤에도 크기를 유지해 가장자리를 잃지 않고, 줄이는 일은 풀링에만 맡긴다.</li>
+<li><b>Dropout(0.5)</b> 학습 때만 뉴런 50%를 끈다. 과적합 방지, 파라미터 0.</li></ul>
+<p class="exam"><b>시험</b> 중간 단답형이 코드 빈칸이었다. 빈칸 후보는 <code>np.newaxis</code>, <code>padding='same'</code>, <code>MaxPooling2D((2,2))</code>, <code>Flatten()</code>, <code>'softmax'</code>, <code>'sparse_categorical_crossentropy'</code>(추정).</p>
+<details><summary>MNIST (N,28,28)을 Conv2D에 넣으려면?</summary><div><code>x[..., np.newaxis]</code> 또는 <code>reshape(-1,28,28,1)</code>로 채널 축 추가.</div></details>
+</div>
+
+<div class="kw">
+<h3>층별 출력 모양과 파라미터 수</h3>
+<p class="one"><b>한 줄로</b> 합계 <b>421,642</b>. Conv 320, 18,496, Dense 401,536, 1,290.</p>
+<table><tr><th>층</th><th>출력</th><th>파라미터</th></tr>
+<tr><td>Conv2D(32)</td><td>(28,28,32)</td><td>(9+1)·32 = 320</td></tr>
+<tr><td>MaxPool</td><td>(14,14,32)</td><td>0</td></tr>
+<tr><td>Conv2D(64)</td><td>(14,14,64)</td><td>(288+1)·64 = 18,496</td></tr>
+<tr><td>MaxPool</td><td>(7,7,64)</td><td>0</td></tr>
+<tr><td>Flatten</td><td>(3136,)</td><td>0</td></tr>
+<tr><td>Dense(128)</td><td>(128,)</td><td>3136·128+128 = 401,536</td></tr>
+<tr><td>Dropout</td><td>(128,)</td><td>0</td></tr>
+<tr><td>Dense(10)</td><td>(10,)</td><td>128·10+10 = 1,290</td></tr></table>
+<p class="exam"><b>시험</b> summary 출력 모양 맨 앞 <code>None</code>은 배치 크기 자리. 풀링·Flatten·Dropout은 모두 0.</p>
+</div>
+
+<div class="kw">
+<h3>학습·평가 결과와 MLP 비교</h3>
+<p class="one"><b>한 줄로</b> 테스트 정확도 <b>MLP 0.9811 → CNN 0.9927</b>, 오류 <b>189 → 73</b>(61% 감소).</p>
+<ul><li><b>설정</b> EarlyStopping(val_accuracy, patience=3, restore_best_weights), batch 128 → epoch당 ceil(55,000/128) = <b>430</b> step.</li>
+<li><b>왜 CNN이 좋나</b> 지역 수용영역, 가중치 공유, 이미지에 맞는 구조적 편향. MLP에서 약했던 8·7·5가 가장 크게 올랐다.</li>
+<li><b>대가</b> 파라미터 203,530 → 421,642(2배), epoch당 0.6초 → 4.4초(7배). 연산량 때문이다.</li></ul>
+<p class="exam"><b>시험</b> CNN이 남긴 오류는 사람도 헷갈리는 글씨, "모델의 실수 → 데이터의 애매함".</p>
+<details><summary>MLP 203,530은 어떻게 나오나?</summary><div>784·256+256 = 200,960, 256·10+10 = 2,570, 합 203,530.</div></details>
+</div>
+
+<div class="kw">
+<h3>파라미터가 몰리는 층과 개선 아이디어 (GlobalAveragePooling)</h3>
+<p class="one"><b>한 줄로</b> Flatten 직후 <b>Dense(128)이 전체의 95%</b>. <b>GAP</b>로 바꾸면 23,626개(약 1/18).</p>
+<ul><li><b>왜 몰리나</b> Dense는 3,136칸 전부를 128개와 연결한다.</li>
+<li><b>GAP</b> (7,7,64)를 채널마다 평균해 64개로. 파라미터 0. 뒤에 Dense(64) 4,160 + Dense(10) 650.</li></ul>
+<p class="exam"><b>시험</b> GAP는 Dense 쪽만 줄인다. Conv 층 파라미터는 그대로다(Q5 함정).</p>
+<details><summary>GAP 모델 합계 23,626의 구성은?</summary><div>320 + 18,496 + 0 + 4,160 + 650.</div></details>
+</div>
+
+<div class="kw">
+<h3>전이학습·데이터 증강 (Transfer learning, Data augmentation)</h3>
+<p class="one"><b>한 줄로</b> 전이학습은 <b>큰 데이터로 학습된 백본의 가중치를 빌려 오기</b>, 증강은 <b>이미지를 변형해 보여 주며 불변성 가르치기</b>.</p>
+<ul><li><b>전이학습</b> MobileNetV2(<code>include_top=False</code>, <code>weights='imagenet'</code>) 고정 + GAP + Dense. 2단계는 풀고 1e-5로 미세조정.</li>
+<li><b>증강</b> RandomFlip·Rotation·Translation·Zoom·Contrast. <b>학습 때만</b> 동작한다.</li>
+<li><b>함정</b> 숫자·글자 좌우 반전 금지(6↔9). 테스트에 증강 금지.</li></ul>
+<p class="exam"><b>시험</b> Q6 "500장 불량 분류기" → 사전학습 백본 고정 + GAP + Dense, 증강, recall 기준.</p>
+<details><summary>데이터 증강의 핵심 관점은?</summary><div>데이터를 늘리는 것보다 모델에게 불변성을 가르치는 것.</div></details>
+</div>
+
+<div class="kw">
+<h3>파라미터 수와 연산량의 차이 (Parameters vs MAC)</h3>
+<p class="one"><b>한 줄로</b> <b>파라미터</b>는 저장할 가중치 개수(파일 크기), <b>연산량(MAC)</b>은 한 장 처리할 때 곱셈-덧셈 횟수(속도).</p>
+<ul><li><b>왜 다르나</b> 합성곱은 같은 커널을 모든 출력 위치에서 반복하므로 파라미터는 적어도 MAC이 크다.</li>
+
+<li>Conv2 MAC = 14·14 × 3·3·32·64 = <b>3,612,672</b>(전체 4.24M의 85%). 파라미터 95%는 Dense128이라 정반대다.</li></ul>
+<p class="exam"><b>시험</b> 파라미터가 적다고 빠른 게 아니다. GAP로 파라미터를 1/18로 줄여도 Conv2 MAC은 그대로라 속도는 거의 같다.</p>
+<details><summary>파라미터 최대 층과 MAC 최대 층은?</summary><div>파라미터는 Dense(128), MAC은 Conv2D(64).</div></details>
+</div>
+</section>
+
+<section id="ch6"><h2>D. Ch6 순환 신경망 (RNN·LSTM·GRU)</h2><p class="pts">기말 범위. Ch6은 34쪽까지 + 실습. 교수님 'LSTM 게이트 3개는 반드시 시험에 내겠다'</p>
+
+<div class="kw">
+ <h3>순서·문맥·가변 길이·파라미터 공유(Weight sharing)</h3>
+ <p class="one"><b>한 줄로</b> RNN은 시퀀스를 한 시점씩 읽으며 <b>이전 은닉 상태를 다음 시점 입력으로 다시 넣는</b> 신경망이고, <b>모든 시점이 같은 가중치</b>를 쓴다.</p>
+ <ul>
+  <li><b>왜</b> 텍스트·음성·주가는 순서가 바뀌면 뜻이 바뀐다("not good" 대 "good not"). MLP는 고정 길이만 받고 순서를 버린다.</li>
+  <li><b>언제·어떻게</b> 길이가 달라도 한 스텝씩 읽으며 상태를 갱신하면 된다. 같은 W_x, W_h, b를 모든 시점에 재사용하므로 <b>시퀀스 길이가 바뀌어도 파라미터 수는 그대로</b>다.</li>
+  <li>비유. 책을 읽으며 앞 페이지 요약(h_t)을 들고 다음 페이지를 읽는다. 읽는 방법(가중치)은 페이지마다 같다.</li>
+ </ul>
+ <p class="exam"><b>시험</b> 파라미터 공유는 "굉장히 굉장히 중요"(19:55). 함정은 은닉층이 2개 이상이면 <b>층마다 가중치는 서로 다르다</b>는 것(p.17).</p>
+ <details><summary>시퀀스 길이가 100에서 200으로 늘면 RNN 파라미터 수는?</summary><div>변하지 않는다. 같은 가중치를 모든 시점에서 공유하기 때문이다.</div></details>
+</div>
+
+<div class="kw">
+ <h3>멀티-핫(BoW)과 정수 시퀀스(integer sequence)의 차이</h3>
+ <p class="one"><b>한 줄로</b> 멀티-핫은 단어 <b>등장 여부만</b> 0/1로 표시해 어순이 사라지고, 정수 시퀀스는 단어 번호를 <b>나온 순서대로</b> 늘어놓아 어순이 남는다.</p>
+ <ul>
+  <li><b>왜</b> "movie was not good it was bad"와 "movie was good it was not bad"는 단어 집합이 같아 멀티-핫 벡터가 <b>똑같다</b>. BoW 모델은 구조적으로 구분 못 한다(p.10).</li>
+  <li><b>언제·어떻게</b> Ch3 IMDB MLP는 멀티-핫(20,000차원), Ch6은 정수 시퀀스(길이 200, pad_sequences로 맞춤).</li>
+ </ul>
+ <p class="exam"><b>시험</b> 함정 하나. 순서를 읽는 구조는 <b>필요조건이지 충분조건이 아니다</b>. 학습된 LSTM도 어순만 바꾼 세 쌍을 같은 쪽으로 판정했다(확률 차 0.04·0.02·0.00, p.10).</p>
+ <details><summary>멀티-핫 MLP가 두 문장을 구분 못 하는 이유와 RNN이 구분하는 이유는?</summary><div>멀티-핫은 등장 여부만 남아 같은 벡터가 된다. RNN은 순서대로 읽으며 h_t를 갱신한다.</div></details>
+</div>
+
+<div class="kw">
+ <h3>은닉 상태와 순환 구조·펼친 그림(hidden state, unrolled)</h3>
+ <p class="one"><b>한 줄로</b> 은닉 상태 h_t는 <b>시점 t까지의 요약본</b>이고, 메모리 셀은 이 값을 출력층과 <b>다음 시점 자기 자신</b>에게 함께 보낸다.</p>
+ <ul>
+  <li><b>왜</b> MLP·CNN은 피드포워드라 한 방향으로만 흐른다. RNN은 이전 h를 되돌려 받아 기억 역할을 한다.</li>
+  <li><b>언제·어떻게</b> <code>h_t = tanh(W_x·x_t + W_h·h_{t−1} + b)</code>. 크기는 W_x가 D_h×d, W_h가 D_h×D_h다.</li>
+  <li>펼친 그림은 시퀀스 길이 T만큼 칸이 이어지고 모든 칸이 같은 W_x, W_h를 쓴다. 역전파도 시간 방향으로 거꾸로 가며(BPTT) <b>T층짜리 깊은 망</b>을 학습하는 것과 같다.</li>
+ </ul>
+ <p class="exam"><b>시험</b> "이전 시점 은닉층 값을 자기 입력으로도 쓴다. 요게 가장 중요합니다"(17:29). 활성화는 대부분 tanh(26:15).</p>
+ <details><summary>RNN의 W_x와 W_h는 시점마다 다른가?</summary><div>아니다. 모든 시점에서 동일하게 공유한다.</div></details>
+</div>
+
+<div class="kw">
+ <h3>입력·출력 텐서의 모양(batch, timesteps, features)과 return_sequences</h3>
+ <p class="one"><b>한 줄로</b> 순환층은 <b>(B, T, D)</b>를 받고, <code>return_sequences=False</code>면 마지막 h_T만 <b>(B, U)</b>, True면 모든 시점 <b>(B, T, U)</b>를 낸다.</p>
+ <ul>
+  <li><b>왜</b> 문장 분류는 마지막 요약 하나면 되고, 태깅이나 순환층을 위에 더 쌓을 때는 모든 시점이 필요하다.</li>
+  <li><b>언제·어떻게</b> (B, 200, 128) → SimpleRNN(128) False면 (B, 128), True면 (B, 200, 128). 유닛을 64로 바꾸면 (B, 64) 또는 (B, 200, 64).</li>
+  <li>summary()에서는 배치 자리가 None이다. 예: (None, 200, 128) → (None, 128).</li>
+ </ul>
+ <p class="exam"><b>시험</b> 출력 마지막 숫자는 입력 D가 아니라 <b>유닛 수 U</b>다. 자주 틀리는 짝.</p>
+ <details><summary>(B, 200, 128)에 GRU(64, return_sequences=True)의 출력 모양은?</summary><div>(B, 200, 64).</div></details>
+</div>
+
+<div class="kw">
+ <h3>일대다·다대일·다대다(one-to-many, many-to-one, many-to-many)</h3>
+ <p class="one"><b>한 줄로</b> 입력과 출력의 길이를 다르게 설계할 수 있다는 것이다.</p>
+ <ul>
+  <li><b>언제·어떻게</b> 일대다는 이미지 캡셔닝, <b>다대일은 감성 분류·스팸 분류</b>, <b>다대다는 개체명 인식</b>(EU→조직, GERMAN→나라)·태깅이다.</li>
+  <li>Keras로는 다대일이 return_sequences=False, 다대다가 True다. <b>IMDB 실습은 다대일</b>이다.</li>
+ </ul>
+ <p class="exam"><b>시험</b> "그 정도로 이해"(28:30). 예시는 스팸 분류(다대일)와 개체명 인식(다대다).</p>
+ <details><summary>영화 리뷰 감성 분류는 어떤 유형인가?</summary><div>다대일(many-to-one).</div></details>
+</div>
+
+<div class="kw">
+ <h3>Deep RNN·양방향 RNN(Bidirectional)과 쓸 수 있는 조건</h3>
+ <p class="one"><b>한 줄로</b> Deep RNN은 순환층을 <b>위로 쌓는 것</b>, 양방향은 정방향·역방향 두 셀의 h를 <b>이어 붙이는 것</b>(h_t = [h→ ; h←])이다.</p>
+ <ul>
+  <li><b>왜</b> 쌓으면 아래층은 저수준, 위층은 고수준 패턴을 잡는다. 양방향은 뒤 문맥이 필요할 때 쓴다("effective at [ ___ ] belly fat"의 답 reducing).</li>
+  <li><b>언제·어떻게</b> Deep RNN의 아래층은 <b>return_sequences=True</b>, 맨 위층은 보통 False다. 양방향은 <b>전체 시퀀스가 손에 있을 때만</b> 쓴다. 비용은 약 2배.</li>
+  <li>예. Bidirectional(LSTM(128)) 출력은 (B, 256), 파라미터는 131,584 × 2 = 263,168.</li>
+ </ul>
+ <p class="exam"><b>시험</b> 실시간 음성 인식·센서 스트림·다음 토큰 생성은 단방향만 된다. 역방향이 아직 오지 않은 미래를 읽어야 하기 때문이다(p.47 Q7).</p>
+ <details><summary>양방향 RNN을 쓰기 어려운 경우는? 업로드된 리뷰 분류 / 실시간 음성 자막</summary><div>실시간 음성 자막. 말이 끝나기 전에 출력해야 한다.</div></details>
+ <details><summary>Deep RNN에서 아래층의 return_sequences는?</summary><div>True. 다음 층에 시퀀스 전체를 넘겨야 한다.</div></details>
+</div>
+
+<div class="kw">
+ <h3>시간 방향 기울기 소실·장기 의존성(long-term dependency)</h3>
+ <p class="one"><b>한 줄로</b> 기울기가 첫 시점까지 돌아가는 동안 <b>같은 W_h와 tanh′가 T번 곱해져</b> 0에 가까워지고, 그래서 멀리 앞쪽 정보를 학습하지 못한다.</p>
+ <ul>
+  <li><b>왜</b> 펼치면 시점 하나가 층 하나다. Ch4처럼 배율 &lt; 1이면 소실, &gt; 1이면 폭주한다.</li>
+  <li><b>언제·어떻게</b> T = 200이면 앞쪽 시점 기울기가 10⁻¹⁰ 이하로 떨어진다(p.23). <b>clipping은 폭주만 막고 소실은 못 막는다</b>. 그래서 LSTM·GRU가 나왔다.</li>
+ </ul>
+ <p class="exam"><b>시험</b> 교수는 기울기 소실·폭주에서 "판가름이 날 것"이라 했다(1:00:37). 바닐라 RNN에는 기억을 얼마나 남길지 조절하는 장치가 없다(42:49).</p>
+ <details><summary>길이 200에서 SimpleRNN이 첫 토큰을 잊는 근본 원인은?</summary><div>같은 W_h·tanh′가 200번 곱해져 기울기가 지수적으로 소실된다.</div></details>
+</div>
+
+<div class="kw">
+ <h3>LSTM 셀 상태·은닉 상태·입력/망각(삭제)/출력 게이트</h3>
+ <p class="one"><b>한 줄로</b> LSTM은 <b>셀 상태 C_t(장기)</b>와 <b>은닉 상태 h_t(단기)</b>를 나누고, <b>입력·망각(삭제)·출력 게이트 3개</b>로 지울 것·기억할 것·내보낼 것을 정한다.</p>
+ <ul>
+  <li><b>왜</b> 셀 상태가 <b>덧셈</b>으로 이어져(<code>C_t = f∘C_{t−1} + i∘g</code>) f ≈ 1이면 기울기가 곱셈으로 줄지 않는다. Residual 연결과 같은 원리다.</li>
+  <li><b>언제·어떻게</b> 게이트 3개는 모두 <b>sigmoid(0~1, 얼마나)</b>, 후보 g는 <b>tanh(−1~1, 무엇을)</b>이다. 모든 게이트는 x_t와 h_{t−1}을 받는다. <code>h_t = o∘tanh(C_t)</code>.</li>
+  <li>입력 게이트는 현재 정보를 얼마나 받을지, 망각 게이트는 이전 기억을 얼마나 남길지, 출력 게이트는 셀 상태에서 얼마나 내보낼지 정한다. "the" 같은 관사면 i가 0에 가깝다.</li>
+ </ul>
+ <p class="exam"><b>시험</b> "LSTM은 게이트 3개… <b>반드시 시험에 내겠습니다</b>"(43:57~45:05). 함정은 망각 게이트 <b>f = 1이 다 기억, f = 0이 다 삭제</b>라는 것. 업데이트·리셋은 GRU 게이트다. 수식 그대로 쓰기는 안 낸다(58:07).</p>
+ <details><summary>LSTM 게이트 3개와 활성화 함수는?</summary><div>입력·망각(삭제)·출력. 모두 sigmoid(0~1).</div></details>
+ <details><summary>f_t = 1, i_t = 0이면 C_t는?</summary><div>C_t = C_{t−1}. 그대로 보존된다.</div></details>
+ <details><summary>셀 상태와 은닉 상태의 차이는?</summary><div>셀 상태는 장기 기억(덧셈 경로), 은닉 상태는 단기 상태로 출력이자 다음 시점 입력이다.</div></details>
+</div>
+
+<div class="kw">
+ <h3>GRU 업데이트/리셋 게이트(update, reset)</h3>
+ <p class="one"><b>한 줄로</b> GRU는 <b>업데이트 z·리셋 r 게이트 2개</b>만 쓰고 셀 상태 없이 <b>은닉 상태 하나</b>로 처리하는 가벼운 순환층이다.</p>
+ <ul>
+  <li><b>왜</b> 업데이트 게이트 하나가 z와 (1 − z)로 옛것과 새것의 비율을 나눠 LSTM의 <b>입력+망각 게이트 역할을 겸한다</b>. 그래서 파라미터가 약 25% 적고 빠르다.</li>
+  <li><b>언제·어떻게</b> 리셋 게이트는 새 후보를 만들 때 이전 은닉 상태를 얼마나 쓸지 정한다.</li>
+ </ul>
+ <p class="exam"><b>시험</b> LSTM과 GRU 중 <b>어느 쪽이 낫다고 단정할 수 없다</b>(58:07). 리셋 게이트를 LSTM 망각 게이트와 짝지으면 틀린다. 입력+망각에 해당하는 것은 업데이트 게이트다.</p>
+ <details><summary>GRU 게이트 2개와 상태 수는?</summary><div>업데이트·리셋. 은닉 상태 하나(셀 상태 없음).</div></details>
+</div>
+
+<div class="kw">
+ <h3>SimpleRNN·GRU·LSTM 구조와 파라미터 수 비교</h3>
+ <p class="one"><b>한 줄로</b> SimpleRNN은 <b>(d + U + 1) × U</b>, LSTM은 그 <b>×4</b>(게이트 3 + 후보 1), GRU는 <b>×3</b>(게이트 2 + 후보 1)이다.</p>
+ <ul>
+  <li><b>왜</b> 셀 하나에 (W_x, W_h, b) 세트가 SimpleRNN 1개, GRU 3개, LSTM 4개 있다. 시퀀스 길이 T는 공식에 <b>없다</b>.</li>
+  <li><b>언제·어떻게</b> d = U = 128이면 128 + 128 + 1 = 257. SimpleRNN 257 × 128 = <b>32,896</b>, LSTM 4 × 32,896 = <b>131,584</b>, GRU 3 × 32,896 = <b>98,688</b>.</li>
+  <li>Keras GRU summary는 reset_after=True(편향 2벌)라 +3U, 즉 98,688 + 384 = <b>99,072</b>다. 시험은 공식대로, 코드는 summary를 믿는다(p.40).</li>
+  <li>연습. d = 128, SimpleRNN(64)이면 193 × 64 = 12,352. d = 32, U = 16이면 49 × 16 = 784, LSTM 3,136, GRU 2,352.</li>
+ </ul>
+ <p class="exam"><b>시험</b> 교수는 파라미터 수가 "중요하지 않다"(1:00:17)고 했지만 키워드 표에 있다. "게이트 수"로 곱하면 틀린다. 후보 1세트를 더한다.</p>
+ <details><summary>입력 32, 유닛 16인 LSTM의 파라미터 수는?</summary><div>4 × (32 + 16 + 1) × 16 = 4 × 784 = 3,136.</div></details>
+ <details><summary>Keras GRU(128) summary가 공식보다 384 큰 이유는?</summary><div>reset_after=True로 편향을 2벌 두어 3U = 384가 더해진다.</div></details>
+</div>
+
+<div class="kw">
+ <h3>어떤 상황에 무엇을 고르나</h3>
+ <p class="one"><b>한 줄로</b> 작은·중간 데이터는 <b>GRU 먼저</b>, 부족하면 LSTM, 수천 토큰 긴 문맥은 <b>Transformer</b>, 스트리밍·저지연은 GRU/LSTM이다(p.34).</p>
+ <ul>
+  <li><b>왜</b> 전체 파라미터의 약 95%는 임베딩이다. "LSTM인가 GRU인가"보다 <b>길이·마스킹·과적합</b>을 먼저 잡는다.</li>
+  <li><b>언제·어떻게</b> 정형 시계열은 GBDT·통계 모델 베이스라인 먼저 본다.</li>
+ </ul>
+ <p class="exam"><b>시험</b> 교수는 "굳이 시험을 내지 않겠죠"(1:00:17)라 했다. 우선순위 낮음.</p>
+ <details><summary>데이터가 수만 개 이하일 때 먼저 써 볼 셀은?</summary><div>GRU(가볍고 빠름).</div></details>
+</div>
+
+<div class="kw">
+ <h3>pad_sequences 패딩·절단(pre/post)</h3>
+ <p class="one"><b>한 줄로</b> 리뷰 길이를 maxlen(200)으로 맞추는 함수로, <code>padding</code>은 짧을 때 0을 채울 위치, <code>truncating</code>은 길 때 자를 위치다.</p>
+ <ul>
+  <li><b>왜</b> 다대일 모델은 마지막 h_T만 쓴다. <b>pre</b>로 앞에 0을 채워야 진짜 문장 끝이 마지막에 들어가 살아남는다. post면 0만 여러 번 읽어 흐려진다.</li>
+  <li><b>언제·어떻게</b> 리뷰는 결론이 뒤라 truncating="pre"(앞을 버림). post를 써야 하면 Embedding(mask_zero=True)로 패딩을 건너뛴다.</li>
+  <li>예. maxlen = 5, [12, 7, 33] → pre [0, 0, 12, 7, 33], post [12, 7, 33, 0, 0]. [1..7] → truncating pre [3, 4, 5, 6, 7], post [1, 2, 3, 4, 5].</li>
+ </ul>
+ <p class="exam"><b>시험</b> 결과 모양은 <b>(25000, 200)</b>, 라벨은 (25000,). padding과 truncating은 따로 정한다.</p>
+ <details><summary>IMDB 실습에서 padding="pre"를 쓴 이유는?</summary><div>다대일이라 마지막 은닉 상태만 쓰므로, 문장 끝 단어가 마지막에 들어가 정보가 살아남게 하려고.</div></details>
+</div>
+
+<div class="kw">
+ <h3>Embedding 층(V×D)·return_sequences</h3>
+ <p class="one"><b>한 줄로</b> Embedding은 정수 단어 번호를 받아 <b>V × D 표</b>의 해당 줄을 꺼내는 학습되는 룩업 테이블이다.</p>
+ <ul>
+  <li><b>왜</b> 단어 번호 자체는 의미가 없으므로 D차원 벡터로 바꿔 순환층에 넣는다. 입력은 정수(int32)여야 한다.</li>
+  <li><b>언제·어떻게</b> Embedding(20000, 128) 파라미터는 20,000 × 128 = <b>2,560,000</b>, 편향 없음. 출력은 (B, 200, 128)이고 maxlen은 파라미터에 안 들어간다.</li>
+  <li>뒤의 순환층은 return_sequences=False로 (B, 128)을 내 다대일 분류를 한다.</li>
+ </ul>
+ <p class="exam"><b>시험</b> 공식표 예. Embedding(10000, 100) = 1,000,000. Keras 3에서는 input_length 인자가 없어졌다.</p>
+ <details><summary>Embedding(10000, 32)의 파라미터 수는?</summary><div>10,000 × 32 = 320,000.</div></details>
+</div>
+
+<div class="kw">
+ <h3>모델 구성 코드와 층별 모양·파라미터 수</h3>
+ <p class="one"><b>한 줄로</b> Input(200) → <b>Embedding(20000,128)</b> → <b>LSTM(128)</b> → Dense(64, relu) → Dropout(0.3) → <b>Dense(1, sigmoid)</b>, 합계 <b>2,699,905</b>개다.</p>
+<pre>x = layers.Embedding(input_dim=num_words, output_dim=128)(inputs)
+x = layers.LSTM(128, return_sequences=False, dropout=0.2)(x)
+x = layers.Dense(64, activation="relu")(x)
+x = layers.Dropout(0.3)(x)
+outputs = layers.Dense(1, activation="sigmoid")(x)
+model.compile(optimizer=keras.optimizers.Adam(1e-3),
+              loss="binary_crossentropy", metrics=["accuracy"])</pre>
+ <table><tr><th>층(출력)</th><th>파라미터</th></tr>
+  <tr><td>Embedding (None, 200, 128)</td><td>20,000 × 128 = 2,560,000</td></tr>
+  <tr><td>LSTM (None, 128)</td><td>4 × 257 × 128 = 131,584</td></tr>
+  <tr><td>Dense (None, 64)</td><td>128 × 64 + 64 = 8,256</td></tr>
+  <tr><td>Dropout (None, 64)</td><td>0</td></tr>
+  <tr><td>Dense (None, 1)</td><td>64 + 1 = 65</td></tr></table>
+ <ul>
+  <li><b>왜</b> 이진 분류라 sigmoid와 binary_crossentropy가 짝이다. 2,560,000 / 2,699,905 ≈ 0.948, <b>약 95%가 임베딩</b>이다.</li>
+  <li><b>언제·어떻게</b> build_model(cell=...)로 셀 이름만 바꿔 SimpleRNN·GRU·LSTM을 같은 코드로 만든다.</li>
+ </ul>
+ <p class="exam"><b>시험</b> Dropout 층 파라미터는 0. 실습은 수업에서 말로 설명하지 않았으니 슬라이드 숫자만 믿는다.</p>
+ <details><summary>Dense(64) 다음 Dense(1)의 파라미터 수는?</summary><div>64 × 1 + 1 = 65.</div></details>
+</div>
+
+<div class="kw">
+ <h3>세 순환층 비교 실험 결과와 해석</h3>
+ <p class="one"><b>한 줄로</b> 테스트 정확도 <b>SimpleRNN 0.8064 &lt; GRU 0.8518 &lt; LSTM 0.8609</b>로, 게이트 셀이 약 5%p 높고 LSTM·GRU 차이는 작다(p.43).</p>
+ <ul>
+  <li><b>왜</b> 길이 200에서 SimpleRNN은 앞쪽 기울기가 사라진다. 게이트와 덧셈 경로가 기울기를 살린다.</li>
+  <li><b>언제·어떻게</b> 순환층 파라미터는 32,896 · 99,072 · 131,584, CPU 초/epoch는 9 · 24 · 25다. 세 모델 모두 <b>2~3 epoch 뒤 과적합</b>이라 EarlyStopping이 최고 가중치를 복원했다.</li>
+  <li>LSTM 혼동행렬 정확도는 (10,481 + 11,041) / 25,000 = 0.8609다. Ch3 BoW-MLP(약 0.88)와 큰 차이가 없는 이유는 감성 분류가 단어 존재만으로 상당 부분 풀리기 때문이다.</li>
+ </ul>
+ <p class="exam"><b>시험</b> 과적합 원인은 임베딩 2.56M 파라미터가 리뷰를 외우는 것. 처방은 조기 종료, mask_zero, SpatialDropout1D, 사전학습 임베딩, 어휘 축소(p.44).</p>
+ <details><summary>세 셀 중 정확도 최저와 그 이유는?</summary><div>SimpleRNN 0.8064. 게이트가 없어 앞쪽 시점 기울기가 소실된다.</div></details>
+ <details><summary>LSTM과 GRU 정확도 차이와 해석은?</summary><div>0.0091로 작다. 어느 쪽이 낫다고 단정할 수 없다.</div></details>
+</div>
+</section>
+
+<section id="ch78"><h2>E. Ch7·8 언어 모델·텍스트 임베딩·Word2Vec</h2><p class="pts">동영상 강의 장. '몇 문제' 나온다. 교수님 '텍스트 임베딩은 매우매우 중요'</p>
+
+<div class="kw">
+<h3>조건부 확률·연쇄 법칙·문장의 확률 (Conditional Probability, Chain Rule)</h3>
+<p class="one"><b>한 줄로</b> 언어 모델은 문장에 확률을 매기고, 그 확률은 <b>조건부 확률을 곱해서(연쇄 법칙)</b> 구한다.</p>
+<ul>
+<li><b>왜</b> 문장 전체 확률을 한 번에 셀 수 없어서 "다음 단어 확률"로 쪼갠다. 교수 "언어 모델이 조건부 확률의 연쇄"(1130 04:13).</li>
+<li><b>언제·어떻게</b> P(B|A) = P(A∩B) / P(A). 문장은 P(x₁)·P(x₂|x₁)·P(x₃|x₁,x₂)⋯ 이고 뒤로 갈수록 조건이 "앞의 모든 단어"가 된다.</li>
+<li>예 학생 100명 중 여학생 40명, 그중 왼손잡이 10명. P(왼손|여) = 0.1 / 0.4 = <b>0.25</b>.</li>
+<li>예 "An adorable little boy is spreading smiles"는 7단어라 연쇄 법칙 <b>항이 7개</b>다. 쓰임은 기계 번역·오타 교정·음성 인식에서 더 자연스러운 문장 고르기다.</li>
+</ul>
+<p class="exam"><b>시험</b> P(B|A)(조건 안 비율, 0.25)와 P(A∩B)(전체 중 비율, 0.1)를 헷갈리지 말 것. 단어 n개면 곱하는 항도 n개. 베이즈 정리·코로나 예시는 "넘어가도록"(05:17).</p>
+<details><summary>여학생 40명 중 왼손잡이 10명(전체 100명). P(왼손잡이|여학생)은?</summary><div>0.1 / 0.4 = 0.25</div></details>
+<details><summary>7단어 문장을 연쇄 법칙으로 쓰면 몇 개 항의 곱인가?</summary><div>7개</div></details>
+</div>
+
+<div class="kw">
+<h3>카운트 기반 접근과 희소 문제 (Count-based, Sparsity)</h3>
+<p class="one"><b>한 줄로</b> 조건부 확률을 말뭉치에서 <b>세어서</b> 구하면, 조건이 길수록 그 조합이 한 번도 안 나와 <b>확률이 0</b>이 된다(희소 문제).</p>
+<ul>
+<li><b>왜</b> P(is | An adorable little boy) = count(An adorable little boy is) / count(An adorable little boy)인데 긴 조합은 거의 없다.</li>
+<li><b>언제·어떻게</b> IMDB 리뷰 25,000개(약 600만 토큰)에서도 count(adorable little boy is) = 0. 테스트 5-gram의 <b>약 94%(93.7%)</b>가 학습에 없었다(bigram 14.6%, 4-gram 81.0%).</li>
+<li>예 말뭉치 "I like cats / I like dogs / you like cats / you hate dogs". "you like dogs"는 count(you like dogs)/count(you like) = 0/1 = 0이라 문장 확률이 <b>0</b>.</li>
+</ul>
+<p class="exam"><b>시험</b> 해결 방향은 "참고하는 단어 수를 줄이자" → N-gram(19:04). 고전 = 세기, 신경망 = 예측 모델 학습.</p>
+<details><summary>희소 문제란?</summary><div>긴 단어 조합이 말뭉치에 없어서 카운트 확률이 0이 되는 문제</div></details>
+</div>
+
+<div class="kw">
+<h3>N-gram (unigram·bigram·trigram)과 한계</h3>
+<p class="one"><b>한 줄로</b> 앞의 모든 단어 대신 <b>바로 앞 n−1개만</b> 보고 다음 단어 확률을 근사하는 언어 모델이다.</p>
+<ul>
+<li><b>왜</b> 조건을 짧게 하면 카운트가 잘 잡혀 희소 문제가 준다. bigram P(is|boy), trigram P(is|little boy).</li>
+<li><b>언제·어떻게</b> 단어 T개 문장의 n-gram 개수 = <b>T − n + 1</b>. 7단어 → unigram 7, bigram 6, trigram <b>5</b>(7−3+1), 4-gram 4.</li>
+<li>예 위 말뭉치에서 like 3번, like cats 2번 → P(cats|like) = 2/3. bigram이면 "you like dogs" = 1/2 × 1/2 × 1/3 = 1/12로 0이 아니다.</li>
+<li><b>한계</b> P(is|boy)=0.037, P(is|girl)=0.041로 비슷해도 boy와 girl은 <b>서로 아무 정보를 주지 않는 다른 기호</b>다. n이 크면 희소 문제가 다시 생기고 메모리가 는다.</li>
+</ul>
+<p class="exam"><b>시험</b> "4-gram이면 앞 3개"(20:15). unigram은 앞 단어를 안 본다. 이 한계를 넘는 열쇠가 벡터 표현.</p>
+<details><summary>4-gram은 앞 단어 몇 개를 보나?</summary><div>3개(n−1)</div></details>
+<details><summary>"An adorable little boy is spreading smiles"의 trigram 개수는?</summary><div>7 − 3 + 1 = 5개</div></details>
+<details><summary>N-gram의 가장 중요한 한계는?</summary><div>boy·girl처럼 비슷한 단어도 서로 정보를 못 주는 다른 기호로 본다</div></details>
+</div>
+
+<div class="kw">
+<h3>펄플렉서티 (Perplexity, PPL)</h3>
+<p class="one"><b>한 줄로</b> 언어 모델 평가 지표로, <b>낮을수록 좋다</b>. 매 시점 평균 몇 개 후보 중에 고르는 것처럼 헷갈리는지를 뜻한다.</p>
+<ul>
+<li><b>왜</b> 확률을 잘 주는 모델일수록 덜 헷갈리니 값이 작다. 교수 "그냥 알아만 둡시다"(21:23).</li>
+<li><b>언제·어떻게</b> PPL = P(w₁…w_N)^(−1/N). IMDB에서 unigram 879 → bigram 442로 내려간다.</li>
+<li>예 3단어에 매번 1/4 확률이면 P = 1/64, PPL = 64^(1/3) = <b>4</b>(4개 중 고르는 정도).</li>
+</ul>
+<p class="exam"><b>시험</b> 정확도(높을수록 좋음)와 반대 방향. PPL·손실은 낮을수록 좋다.</p>
+<details><summary>펄플렉서티는 높을수록 좋은가 낮을수록 좋은가?</summary><div>낮을수록 좋다</div></details>
+</div>
+
+<div class="kw">
+<h3>코사인 유사도 (Cosine Similarity)</h3>
+<p class="one"><b>한 줄로</b> 두 벡터의 <b>방향(각도)만</b> 보는 유사도로, cos θ = A·B / (‖A‖‖B‖), 범위 <b>−1~1</b>이다.</p>
+<ul>
+<li><b>왜</b> 단어끼리 "비슷하다"를 숫자로 재야 한다. 교수 "결국에 중요한 건 유사도"(22:26).</li>
+<li><b>언제·어떻게</b> 같은 방향 1, 직교 0, 반대 −1. TF-IDF·임베딩 벡터 비교, 검색, 추천에 쓴다.</li>
+<li>예 (3,4)와 (4,3) → 내적 24, 길이 5와 5 → 24/25 = <b>0.96</b>. (3,1)과 (1.5,0.5)는 길이만 다르고 방향이 같아 <b>1</b>.</li>
+</ul>
+<p class="exam"><b>시험</b> 길이는 무시한다. 원-핫끼리는 다른 단어면 무조건 0.</p>
+<details><summary>(1,2)와 (2,4)의 코사인 유사도는?</summary><div>1 (같은 방향)</div></details>
+<details><summary>코사인 유사도의 범위는?</summary><div>−1 ~ 1</div></details>
+</div>
+
+<div class="kw">
+<h3>자카드 유사도 (Jaccard Similarity)</h3>
+<p class="one"><b>한 줄로</b> 두 집합의 <b>교집합 크기 / 합집합 크기</b>이고 범위는 <b>0~1</b>이다.</p>
+<ul>
+<li><b>왜</b> 빈도·순서 없이 "있다/없다"만 볼 때 쓴다. 태그·키워드 매칭, 짧은 문서, 중복 탐지.</li>
+<li><b>언제·어떻게</b> |A∩B| / (|A| + |B| − |A∩B|). 토크나이즈를 어떻게 하느냐에 따라 값이 바뀐다.</li>
+<li>예 A = {강아지, 는, 귀엽다, 그리고, 고양이, 도}(6), B = {고양이, 와, 강아지, 는, 다정하다}(5). 교집합 3, 합집합 6+5−3 = 8 → <b>3/8 = 0.375</b>.</li>
+</ul>
+<p class="exam"><b>시험</b> 코사인(벡터, −1~1)과 자카드(집합, 0~1)를 짝으로 비교한다. 합집합은 더하고 교집합을 한 번 빼는 것.</p>
+<details><summary>A 6개, B 5개, 공통 3개일 때 자카드 유사도는?</summary><div>3 / (6+5−3) = 3/8 = 0.375</div></details>
+</div>
+
+<div class="kw">
+<h3>원-핫 인코딩과 한계 (One-hot Encoding)</h3>
+<p class="one"><b>한 줄로</b> 길이가 어휘 수(V)인 벡터에서 그 단어 번호 자리만 1, 나머지는 0으로 두는 표현이다.</p>
+<ul>
+<li><b>왜</b> 가장 쉬운 단어 벡터다. 예 V=5면 cat = [0,0,1,0,0].</li>
+<li><b>한계 1 차원 폭발</b> 차원 = 어휘 수. IMDB 88,584개면 88,584차원 중 하나만 1.</li>
+<li><b>한계 2 유사도 표현 불가</b> 모든 원-핫은 서로 <b>직교</b>해서 어떤 두 단어든 <b>코사인 0, 거리 √2</b>다. cos(cat,dog) = cos(cat,mat) = 0.</li>
+</ul>
+<p class="exam"><b>시험</b> 교수 "너무너무 중요"(31:58). 한계 두 가지 이름과 "코사인 0·거리 √2"를 외운다.</p>
+<details><summary>원-핫 인코딩의 한계 두 가지는?</summary><div>차원 폭발(차원 = 어휘 수), 유사도 표현 불가(모든 쌍 직교)</div></details>
+<details><summary>서로 다른 두 단어의 원-핫 벡터 사이 코사인과 거리는?</summary><div>코사인 0, 거리 √2</div></details>
+</div>
+
+<div class="kw">
+<h3>국소(희소) 표현 vs 분산(밀집) 표현 (Local/Sparse vs Distributed/Dense)</h3>
+<p class="one"><b>한 줄로</b> 국소 표현은 한 단어를 <b>한 자리</b>로, 분산 표현은 의미를 낮은 차원의 <b>여러 차원에 나눠</b> 실수로 담는다.</p>
+<ul>
+<li><b>왜</b> 밀집 벡터면 dog와 puppy는 가깝고(cos 0.99) car는 멀다(cos −0.56). 원-핫은 넷 다 똑같이 멀다.</li>
+<li><b>언제·어떻게</b> 국소·희소 = 차원 매우 큼, 0과 1, 사람이 정함. 분산·밀집 = 차원 작음(<b>사용자가 정함</b>, 예 128), 실수, <b>데이터로 학습</b>.</li>
+</ul>
+<p class="exam"><b>시험</b> "분산"은 통계의 variance가 아니라 distributed(나눠 담기). 갈래 분류표·GloVe는 "있다 정도만"(27:36).</p>
+<details><summary>밀집 표현의 차원과 값은 누가·어떻게 정하나?</summary><div>차원은 사용자가 정하고, 값(실수)은 훈련 데이터로 학습한다</div></details>
+</div>
+
+<div class="kw">
+<h3>Embedding 층·사전학습 임베딩·OOV</h3>
+<p class="one"><b>한 줄로</b> Embedding 층은 단어마다 학습 가능한 벡터를 붙인 <b>학습되는 룩업 테이블</b>(vocab × dim 행렬)이다.</p>
+<ul>
+<li><b>왜</b> 학습 중 <b>역전파로 갱신</b>되어 비슷한 문맥의 단어가 비슷한 벡터를 갖는다(교수 "기억을 해 주세요", 36:09).</li>
+<li><b>언제·어떻게</b> <code>Embedding(vocab_size, embed_dim)</code>. 단어 ID i를 넣으면 i번째 행을 꺼낸다. 문장은 (T, dim) 행렬이 되어 LSTM에 들어간다.</li>
+<li>예 파라미터 = vocab × dim(<b>편향 없음</b>). 20,000 × 128 = <b>2,560,000</b>, 10,000 × 100 = 1,000,000.</li>
+<li><b>사전학습 임베딩</b> GloVe·fastText·Word2Vec 벡터를 받아 쓴다. 데이터가 적을 때 유리하다(교수 "넘어가도록").</li>
+<li><b>OOV</b> 어휘 사전에 없는 단어로, [UNK]로 뭉개진다. 서브워드(BPE·WordPiece)로 조각내 대처한다.</li>
+</ul>
+<p class="exam"><b>시험</b> Dense처럼 편향을 더하면 틀린다. 원-핫 × E = E의 한 행 선택. Word2Vec·GloVe는 단어당 벡터 하나(static), BERT는 문맥마다 다름.</p>
+<details><summary><code>Embedding(20000, 128)</code>의 파라미터 수는?</summary><div>20,000 × 128 = 2,560,000 (편향 없음)</div></details>
+<details><summary>OOV란?</summary><div>어휘 사전에 없는 단어(Out-Of-Vocabulary), [UNK]로 처리되고 서브워드로 대처</div></details>
+</div>
+
+<div class="kw">
+<h3>분포 가설·중심 단어/주변 단어·윈도우 (Distributional Hypothesis, Window)</h3>
+<p class="one"><b>한 줄로</b> <b>비슷한 위치(문맥)에서 등장하는 단어는 비슷한 의미를 가진다</b>는 가정이 Word2Vec의 근거다.</p>
+<ul>
+<li><b>왜</b> 주변 단어만 보고도 단어 의미를 벡터로 배울 수 있게 해 준다(37:25).</li>
+<li><b>언제·어떻게</b> "The fat cat sat on the mat"에서 중심 단어 sat, 주변 단어 fat·cat·on·the. window=2면 앞 2개 + 뒤 2개.</li>
+<li>슬라이딩 윈도우로 한 칸씩 옮기며 (주변, 중심) 쌍을 만든다. 이것이 학습 데이터다.</li>
+</ul>
+<p class="exam"><b>시험</b> 문장 앞·끝 단어는 주변 단어가 줄어든다. 첫 "The"는 window=2여도 오른쪽 2개뿐.</p>
+<details><summary>분포 가설을 한 문장으로?</summary><div>비슷한 문맥에 나오는 단어는 비슷한 의미를 가진다</div></details>
+</div>
+
+<div class="kw">
+<h3>CBOW·Skip-gram</h3>
+<p class="one"><b>한 줄로</b> CBOW는 <b>주변 → 중심</b>, Skip-gram은 <b>중심 → 주변</b>을 예측한다(서로 반대).</p>
+<ul>
+<li><b>왜</b> 예측 과제를 풀며 투사층 가중치 W(V×M)가 단어 임베딩이 된다. 은닉층 하나뿐인 얕은 신경망이다.</li>
+<li><b>언제·어떻게</b> CBOW 샘플 수 = 단어 수. Skip-gram 쌍 수 = 각 단어의 주변 단어 수의 합. Skip-gram은 <b>희귀 단어에 강하고</b> 데이터가 적을 때 유리하다.</li>
+<li>예 "The fat cat sat on the mat", window=2. 주변 수 2,3,4,4,4,3,2 → CBOW <b>7개</b>, Skip-gram 2+3+4+4+4+3+2 = <b>22개</b>.</li>
+</ul>
+<p class="exam"><b>시험</b> 교수 "그냥 반대, 너무너무 간단"(38:56). 입력 칸 여럿이면 CBOW, 출력 칸 여럿이면 Skip-gram. W와 W′(M×V)는 <b>전치가 아니라 서로 다른 행렬</b>(43:03).</p>
+<details><summary>주변 단어로 중심 단어를 예측하는 방식은?</summary><div>CBOW</div></details>
+<details><summary>7단어 문장, window=2일 때 Skip-gram 쌍 수는?</summary><div>2+3+4+4+4+3+2 = 22개 (CBOW는 7개)</div></details>
+<details><summary>W′는 W의 전치인가?</summary><div>아니다. 서로 다른 행렬이다</div></details>
+</div>
+
+<div class="kw">
+<h3>Negative Sampling·Subsampling</h3>
+<p class="one"><b>한 줄로</b> 둘 다 Word2Vec <b>속도</b> 기법이다. Negative Sampling은 <b>출력층 계산</b>을, Subsampling은 <b>학습 데이터</b>를 줄인다.</p>
+<ul>
+<li><b>왜</b> V가 10만이면 softmax로 V개 전부 계산하기가 너무 비싸다(46:23).</li>
+<li><b>Negative Sampling</b> 정답 1개 + 무작위 단어 k개(5~10)만 보고 "진짜 주변 단어인가"를 <b>이진 분류</b>. 비용 V×D → (1+k)×D. 예 D=100, k=5 → 600.</li>
+<li><b>Subsampling</b> the, is, 은/는처럼 <b>너무 자주 나오는 단어</b>를 확률적으로 건너뛴다. 학습이 빨라진다.</li>
+</ul>
+<p class="exam"><b>시험</b> 두 정의를 바꿔 놓는 보기가 함정. "Negative = 오답 샘플 k개", "Sub = 흔한 단어 덜어내기".</p>
+<details><summary>정답 1개 + 무작위 k개로 이진 분류하는 기법은?</summary><div>Negative Sampling (출력층 비용 V×D → (1+k)×D)</div></details>
+<details><summary>자주 나오는 단어를 확률적으로 건너뛰는 기법은?</summary><div>Subsampling</div></details>
+</div>
+</section>
+<section id="formula"><h2>공식표 (3회독 마지막에 덮고 다시 쓰기)</h2>
+<table><tr><th>무엇</th><th>공식</th><th>예</th></tr>
+<tr><td>Dense</td><td>in × out + out</td><td>784→128 = 100,480</td></tr>
+<tr><td>BatchNorm</td><td>4 × C (학습되는 것 γ·β 2 × C)</td><td>C=128 → 512</td></tr>
+<tr><td>Dropout·Flatten·Pooling</td><td>0</td><td></td></tr>
+<tr><td>1 epoch step 수</td><td>샘플 ÷ batch, 올림</td><td>55,000/128 → 430</td></tr>
+<tr><td>합성곱 출력 크기</td><td>floor((I − K + 2P)/S) + 1</td><td>28, K3, valid → 26</td></tr>
+<tr><td>padding same</td><td>ceil(I / S)</td><td>7, S2 → 4</td></tr>
+<tr><td>Conv2D</td><td>(K×K×C_in + 1) × C_out</td><td>3×3, 1→32 = 320</td></tr>
+<tr><td>SimpleRNN</td><td>(d + U + 1) × U</td><td>d128, U64 → 12,352</td></tr>
+<tr><td>LSTM / GRU</td><td>4배 / 3배 (Keras GRU summary는 + 3U)</td><td></td></tr>
+<tr><td>Embedding</td><td>V × D (편향 없음)</td><td>10,000×100 = 1,000,000</td></tr>
+<tr><td>Precision / Recall</td><td>TP/(TP+FP) / TP/(TP+FN)</td><td></td></tr>
+<tr><td>자카드</td><td>교집합 ÷ 합집합</td><td>3/8</td></tr>
+<tr><td>N-gram 개수</td><td>단어 수 − n + 1</td><td>7단어 trigram → 5</td></tr></table></section>
+</div>
+
+</main>
+<script src="assets/app.js?v=9af8e7c9"></script>
+</body>
+</html>
